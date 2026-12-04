@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RV40 · Le livret</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <style>
+    :root { --ink: #2a2118; --muted: #8a7b68; --gold: #a9792f; --paper: #f7f1e6; --serif: 'Fraunces', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif; --hand: 'Caveat', cursive; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #2b241d; color: var(--ink); font-family: var(--sans); }
+    .bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 12px; background: rgba(20,16,12,.92); color: #eadfcb; font-size: 14px; }
+    .bar button, .bar a { font: inherit; color: #1d140a; background: linear-gradient(#f6deaa, #d3a45a); border: 0; border-radius: 99px; padding: 8px 18px; cursor: pointer; text-decoration: none; font-weight: 600; }
+    .bar a.ghost { background: none; color: #eadfcb; border: 1px solid #6b5b48; }
+    .pages { display: grid; justify-content: center; gap: 28px; padding: 28px 12px 60px; }
+    .page { width: 148mm; min-height: 210mm; padding: 16mm 15mm; background: var(--paper); box-shadow: 0 20px 50px rgba(0,0,0,.45); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .page::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 0%, transparent 60%, rgba(120,90,40,.08)); }
+    .cover { background: #15100c; color: #f3ece0; justify-content: space-between; padding: 0; }
+    .cover .mosaic { position: absolute; inset: -4%; display: grid; grid-template-columns: repeat(7, 1fr); transform: rotate(-8deg) scale(1.25); opacity: .55; }
+    .cover .mosaic span { aspect-ratio: 1; background-size: cover; background-position: center; }
+    .cover::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(90% 70% at 50% 55%, rgba(15,11,8,.2), rgba(15,11,8,.92) 80%); }
+    .cover .in { position: relative; z-index: 2; height: 100%; min-height: 210mm; display: flex; flex-direction: column; justify-content: space-between; padding: 16mm 15mm; }
+    .cover .top { display: flex; justify-content: space-between; font-size: 9pt; letter-spacing: .3em; text-transform: uppercase; color: #f3dba6; }
+    .cover .num { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 150pt; line-height: .8; letter-spacing: -.06em; background: linear-gradient(170deg, #fff6e0 10%, #e3c07f 50%, #9c6c2c 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .cover h1 { font-family: var(--serif); font-weight: 400; font-size: 26pt; margin: 6mm 0 2mm; }
+    .cover p { margin: 0; letter-spacing: .2em; text-transform: uppercase; font-size: 9pt; color: #cfc5b6; }
+    .intro { justify-content: center; text-align: center; }
+    .intro p { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 15pt; line-height: 1.6; }
+    .intro .from { font-family: var(--hand); font-style: normal; font-size: 18pt; color: var(--gold); margin-top: 8mm; }
+    .side h2 { font-family: var(--serif); font-weight: 600; font-size: 22pt; margin: 0; color: var(--gold); }
+    .side h3 { margin: 1mm 0 6mm; font-size: 8.5pt; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .side ol { list-style: none; margin: 0; padding: 0; }
+    .side li { display: grid; grid-template-columns: 9mm 1fr auto; gap: 3mm; padding: 2.2mm 0; border-bottom: .3mm solid rgba(0,0,0,.08); font-size: 9.5pt; }
+    .side li b { font-weight: 600; } .side li i { font-style: normal; color: var(--muted); }
+    .side li .y { font-family: var(--serif); font-style: italic; }
+    .mem .head { display: flex; gap: 6mm; align-items: center; }
+    .mem .cov { width: 42mm; height: 42mm; flex: none; border-radius: 1.5mm; background: #ddd center / cover; box-shadow: 0 2mm 5mm rgba(0,0,0,.25); }
+    .mem .n { font-size: 8pt; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .mem .yr { font-family: var(--serif); font-weight: 200; font-size: 40pt; line-height: 1; letter-spacing: -.03em; }
+    .mem .age { font-family: var(--serif); font-style: italic; font-size: 10.5pt; color: var(--muted); }
+    .mem h2 { font-family: var(--serif); font-weight: 500; font-size: 19pt; line-height: 1.1; margin: 8mm 0 1mm; }
+    .mem .art { font-size: 9.5pt; color: var(--muted); margin: 0; }
+    .mem h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 13pt; margin: 7mm 0 2mm; }
+    .mem .txt { font-size: 10.2pt; line-height: 1.65; margin: 0; white-space: pre-line; }
+    .mem .by { font-family: var(--hand); font-size: 17pt; color: var(--gold); text-align: right; margin: 4mm 0 0; }
+    .mem .photos { display: flex; gap: 3mm; margin-top: 5mm; flex-wrap: wrap; }
+    .mem .photos img { width: 30mm; height: 30mm; object-fit: cover; padding: 1.5mm 1.5mm 5mm; background: #fff; box-shadow: 0 1mm 3mm rgba(0,0,0,.2); }
+    .folio { margin-top: auto; padding-top: 6mm; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+    .end { justify-content: center; align-items: center; text-align: center; }
+    .end img { width: 45mm; height: 45mm; margin: 6mm auto; }
+    .end p { font-family: var(--serif); font-style: italic; font-size: 13pt; }
+    @page { size: A5; margin: 0; }
+    @media print {
+      body { background: none; }
+      .bar { display: none; }
+      .pages { display: block; padding: 0; }
+      .page { width: 148mm; height: 210mm; min-height: 0; box-shadow: none; page-break-after: always; break-after: page; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span>Le livret · format A5</span>
+    <button onclick="print()">Imprimer / PDF</button>
+    <a class="ghost" href="index.html?skip">Retour à la platine</a>
+  </div>
+  <div class="pages" id="pages"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+  (async function () {
+    const { data } = await RV40.loadData();
+    const C = data.config, T = data.tracks;
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const lastYear = Math.max(new Date().getFullYear(), ...T.map((t) => +t.memoryYear || 0));
+    const sideName = (s) => (C.sides[s] && C.sides[s].name) || 'Face ' + String.fromCharCode(65 + s);
+    const sideTitle = (s) => (C.sides[s] && C.sides[s].title) || '';
+    const covers = T.map((t) => t.coverSrc).filter(Boolean);
+    let html = '';
+    html += `<section class="page cover"><div class="mosaic">${Array.from({ length: 56 }, (_, i) => `<span style="background-image:url('${esc(covers[(i * 7) % covers.length])}')"></span>`).join('')}</div>
+      <div class="in"><div class="top"><span>${esc(C.person)}</span><span>${esc(C.birthYear)} — ${lastYear}</span></div>
+      <div><div class="num">${T.length}</div><h1>${esc(C.title)}</h1><p>${esc(C.subtitle)}</p></div></div></section>`;
+    html += `<section class="page intro"><p>${esc(C.dedication)}</p><div class="from">${esc(C.giftMessage)}</div></section>`;
+    const nSides = Math.ceil(T.length / C.tracksPerSide);
+    for (let s = 0; s < nSides; s++) {
+      const items = T.slice(s * C.tracksPerSide, (s + 1) * C.tracksPerSide);
+      html += `<section class="page side"><h2>${esc(sideName(s))}</h2><h3>${esc(sideTitle(s))}</h3><ol>${items.map((t) =>
+        `<li><span>${String(t.n).padStart(2, '0')}</span><span><b>${esc(t.title)}</b><br><i>${esc(t.artist)}</i></span><span class="y">${esc(t.memoryYear || '')}</span></li>`).join('')}</ol>
+        <div class="folio"><span>${esc(C.title)}</span><span>${esc(sideName(s))}</span></div></section>`;
+    }
+    T.forEach((t) => {
+      const age = t.memoryYear && C.birthYear ? `${esc(C.person)} a ${t.memoryYear - C.birthYear} ans` : '';
+      html += `<section class="page mem">
+        <div class="head"><div class="cov" style="background-image:url('${esc(t.coverSrc)}')"></div>
+          <div><div class="n">${esc(sideName(t.sideIndex))} · ${String(t.n).padStart(2, '0')}</div><div class="yr">${esc(t.memoryYear || '')}</div><div class="age">${[age, esc(t.place)].filter(Boolean).join(' · ')}</div></div></div>
+        <h2>${esc(t.title)}</h2><p class="art">${esc(t.artist)}${t.album ? ' — ' + esc(t.album) : ''}${t.year ? ', ' + esc(t.year) : ''}</p>
+        ${t.headline ? `<h3>${esc(t.headline)}</h3>` : ''}
+        <p class="txt">${esc(t.text)}</p>
+        ${t.author ? `<p class="by">— ${esc(t.author)}</p>` : ''}
+        ${t.photos.length ? `<div class="photos">${t.photos.slice(0, 4).map((p) => `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}
+        <div class="folio"><span>${esc(C.title)}</span><span>${String(t.n).padStart(2, '0')} / ${T.length}</span></div></section>`;
+    });
+    html += `<section class="page end"><p>Écoute la compilation sur la platine :</p><img src="assets/qr-code.svg" alt="QR code du site" onerror="this.remove()"><p style="font-size:10pt;font-style:normal;color:#8a7b68">${esc(location.href.replace(/livret\.html.*$/, '').replace(/^file:.*/, ''))}</p></section>`;
+    document.getElementById('pages').innerHTML = html;
+  })();
+  </script>
+</body>
+</html>

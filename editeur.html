@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RV40 · Éditeur</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="assets/favicon.svg" alt=""><div><b>Éditeur RV40</b><span id="status">Chargement…</span></div></div>
+    <div class="actions">
+      <button class="btn ghost" id="b-help">Comment publier ?</button>
+      <button class="btn ghost" id="b-reset" title="Oublier les modifications et repartir de la version publiée">Repartir de la version publiée</button>
+      <button class="btn ghost" id="b-preview">Aperçu ↗</button>
+      <button class="btn ghost" id="b-save-folder" hidden title="Écrire directement dans le dossier du site (copie locale)">Enregistrer dans le dossier…</button>
+      <button class="btn gold" id="b-export">Exporter les modifications (.zip)</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <button class="nav-item nav-settings" data-i="settings"><span class="ni-ic">⚙</span><span><b>Réglages généraux</b><i>Titre, dédicace, faces, playlist</i></span></button>
+      <button class="nav-item" data-i="playlist"><span class="ni-ic">▶</span><span><b>Importer une playlist YouTube</b><i>Remplit les liens dans l’ordre</i></span></button>
+      <div class="side-head"><span>Chansons</span><button class="btn tiny" id="b-add">+ Ajouter</button></div>
+      <ol id="list"></ol>
+    </aside>
+    <main id="panel"></main>
+  </div>
+
+  <dialog id="help">
+    <form method="dialog">
+      <h2>Publier les modifications</h2>
+      <ol>
+        <li>Faites vos modifications ici. Elles sont <b>enregistrées automatiquement dans ce navigateur</b> (brouillon). Le bouton <b>Aperçu</b> montre le site avec le brouillon.</li>
+        <li>Cliquez sur <b>Exporter les modifications (.zip)</b> puis dézippez le fichier : il contient un dossier <code>js</code> (le fichier <code>data.js</code>) et éventuellement un dossier <code>assets</code> (vos nouvelles images).</li>
+        <li>Sur GitHub, ouvrez le dépôt du site, cliquez sur <b>Add file → Upload files</b>, puis <b>glissez les dossiers</b> <code>js</code> et <code>assets</code> dézippés dans la page.</li>
+        <li>Cliquez sur <b>Commit changes</b>. Le site se met à jour tout seul en 1 à 2 minutes.</li>
+      </ol>
+      <p class="muted">Sur une copie locale du site (dossier téléchargé), le bouton « Enregistrer dans le dossier… » (Chrome / Edge) écrit directement les fichiers sans passer par le zip.</p>
+      <p class="muted">Astuce : les textes peuvent contenir des retours à la ligne, ils seront respectés.</p>
+      <div class="dlg-actions"><button class="btn gold">Compris</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast"></div>
+  <div id="yt-hidden" aria-hidden="true"></div>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

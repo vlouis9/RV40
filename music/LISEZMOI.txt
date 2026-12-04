@@ -1,0 +1,11 @@
+Dossier facultatif pour une écoute 100 % hors ligne (sans YouTube).
+
+Déposez ici vos fichiers audio, nommés avec le numéro de la piste :
+  01.mp3, 02.mp3, ... 40.mp3
+
+Puis, dans l'éditeur (Réglages généraux → Avancé), écrivez :
+  music/{nn}.mp3
+
+Un titre sans fichier ici sera lu sur YouTube (connexion internet nécessaire).
+Vous pouvez aussi indiquer un fichier précis pour un seul titre (champ « Fichier audio local »),
+par exemple pour la chanson générée par IA.

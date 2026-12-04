@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RV40 · 40 ans, 40 chansons</title>
+  <meta name="description" content="Une compilation de 40 chansons et 40 souvenirs pour les 40 ans de Romain.">
+  <meta name="theme-color" content="#0d0b0a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="phase-gift">
+
+  <!-- ============ Fond d'écran (pochette floutée, fondu entre deux calques) ============ -->
+  <div id="backdrop" aria-hidden="true">
+    <div class="bd-layer"></div>
+    <div class="bd-layer"></div>
+    <div class="bd-glow"></div>
+    <div class="bd-vignette"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ============ 1. Le cadeau ============ -->
+  <section id="gift" aria-label="Cadeau">
+    <div class="gift-intro">
+      <p class="eyebrow" data-bind="birthdayLine">18 septembre · 40 ans</p>
+      <h1 class="gift-title" data-bind="giftLabel">Joyeux anniversaire</h1>
+    </div>
+
+    <button class="giftbox" id="giftbox" aria-label="Ouvrir le cadeau">
+      <span class="gb-shadow"></span>
+      <span class="gb-light"></span>
+      <span class="gb-body">
+        <span class="gb-ribbon-v"></span>
+        <span class="gb-ribbon-h"></span>
+      </span>
+      <span class="gb-lid">
+        <span class="gb-ribbon-v"></span>
+        <svg class="gb-bow" viewBox="0 0 200 110" aria-hidden="true">
+          <defs>
+            <linearGradient id="bowg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6dca4"/>
+              <stop offset=".45" stop-color="#d4a85c"/>
+              <stop offset="1" stop-color="#8f6a2e"/>
+            </linearGradient>
+          </defs>
+          <path d="M100 70 C 60 10, 10 10, 18 52 C 24 82, 70 80, 100 70Z" fill="url(#bowg)"/>
+          <path d="M100 70 C 140 10, 190 10, 182 52 C 176 82, 130 80, 100 70Z" fill="url(#bowg)"/>
+          <path d="M96 72 L 70 108 L 84 106 L 92 96Z M104 72 L 130 108 L 116 106 L 108 96Z" fill="#b48a45"/>
+          <ellipse cx="100" cy="70" rx="15" ry="13" fill="#e9c784"/>
+          <path d="M40 40 C 60 40, 80 55, 96 66" stroke="#fff3" stroke-width="3" fill="none"/>
+          <path d="M160 40 C 140 40, 120 55, 104 66" stroke="#fff2" stroke-width="3" fill="none"/>
+        </svg>
+      </span>
+      <span class="gb-tag"><span data-bind="person">Romain</span><b>40</b></span>
+    </button>
+
+    <p class="gift-hint">Clique pour ouvrir</p>
+    <p class="gift-from" data-bind="giftMessage"></p>
+  </section>
+
+  <!-- ============ 2. La pochette héros (intro) ============ -->
+  <div id="hero" aria-hidden="true">
+    <div class="hero-record vinyl">
+      <div class="v-spin">
+        <div class="v-grooves"></div>
+        <div class="v-label v-label--brand"><span data-bind="title">RV40</span><small>Face A</small></div>
+      </div>
+      <div class="v-sheen"></div>
+    </div>
+    <div class="hero-sleeve sleeve-art"></div>
+  </div>
+  <div id="hero-cta">
+    <p class="eyebrow" data-bind="subtitle">40 ans · 40 chansons · une histoire</p>
+    <p class="hero-dedication" data-bind="dedication"></p>
+    <button class="btn-pill" id="btn-start"><span>Sortir le vinyle</span></button>
+  </div>
+
+  <!-- ============ 3. La pièce : platine + souvenir ============ -->
+  <main id="room">
+
+    <!-- Frise 1986 → 2026 -->
+    <nav id="timeline" aria-label="Frise chronologique">
+      <span class="tl-start" data-bind="birthYear">1986</span>
+      <div class="tl-track"><div class="tl-fill"></div></div>
+      <span class="tl-end">2026</span>
+    </nav>
+
+    <section id="deck-wrap">
+      <div id="deck" class="deck">
+        <div class="deck-plinth">
+          <div class="deck-brand" data-bind="title">RV40</div>
+          <div class="deck-platter">
+            <div class="deck-platter-rim"></div>
+            <div id="record" class="vinyl">
+              <div class="v-flip">
+                <div class="v-spin">
+                  <div class="v-grooves"></div>
+                  <div class="v-label"><img alt=""><span class="v-side">A</span></div>
+                </div>
+              </div>
+              <div class="v-sheen"></div>
+            </div>
+            <div class="deck-spindle"></div>
+          </div>
+          <div class="deck-armbase"><span></span></div>
+          <div class="deck-rest"></div>
+          <div id="tonearm" class="tonearm">
+            <div class="ta-weight"></div>
+            <div class="ta-tube"></div>
+            <div class="ta-head"><span class="ta-cart"></span></div>
+            <div class="ta-lift"></div>
+          </div>
+          <div class="deck-controls">
+            <button class="deck-btn" data-speed="33" aria-label="33 tours">33</button>
+            <button class="deck-btn" data-speed="45" aria-label="45 tours">45</button>
+          </div>
+          <div class="deck-led"></div>
+        </div>
+        <div class="deck-feet"><span></span><span></span></div>
+      </div>
+    </section>
+
+    <section id="story" aria-live="polite">
+      <div class="story-inner">
+        <header class="st-head">
+          <span class="st-side"></span>
+          <span class="st-count"></span>
+        </header>
+        <div class="st-era">
+          <span class="st-year"></span>
+          <span class="st-age"></span>
+        </div>
+        <h2 class="st-title"></h2>
+        <p class="st-artist"></p>
+        <div class="st-memory">
+          <h3 class="st-headline"></h3>
+          <p class="st-text"></p>
+          <p class="st-author"></p>
+          <div class="st-photos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barre de lecture -->
+    <footer id="transport">
+      <div class="tp-now">
+        <div class="tp-cover"><img alt=""></div>
+        <div class="tp-meta">
+          <strong class="tp-title"></strong>
+          <span class="tp-artist"></span>
+        </div>
+      </div>
+
+      <div class="tp-center">
+        <div class="tp-buttons">
+          <button class="ic-btn" id="btn-shuffle" title="Lecture aléatoire" aria-label="Lecture aléatoire"><svg viewBox="0 0 24 24"><path d="M16 4h4v4M4 20l16-16M20 16v4h-4M15 15l5 5M4 4l5 5"/></svg></button>
+          <button class="ic-btn" id="btn-prev" title="Précédent (←)" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z" class="fill"/></svg></button>
+          <button class="ic-btn ic-play" id="btn-play" title="Lecture / pause (espace)" aria-label="Lecture">
+            <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13l11-6.5z" class="fill"/></svg>
+            <svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" class="fill"/></svg>
+          </button>
+          <button class="ic-btn" id="btn-next" title="Suivant (→)" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z" class="fill"/></svg></button>
+          <button class="ic-btn" id="btn-repeat" title="Répéter" aria-label="Répéter"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></svg><i class="rep-one">1</i></button>
+        </div>
+        <div class="tp-progress">
+          <span class="tp-time tp-cur">0:00</span>
+          <div class="tp-bar" id="progress" role="slider" aria-label="Position" tabindex="0">
+            <div class="tp-buffer"></div>
+            <div class="tp-fill"><span class="tp-knob"></span></div>
+          </div>
+          <span class="tp-time tp-dur">0:00</span>
+        </div>
+      </div>
+
+      <div class="tp-right">
+        <div class="tp-volume">
+          <button class="ic-btn" id="btn-mute" aria-label="Couper le son" title="Couper le son (M)">
+            <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" class="fill"/><path class="vol-w1" d="M16 9a4 4 0 0 1 0 6"/><path class="vol-w2" d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="vol-x" d="M16 9l5 6M21 9l-5 6"/></svg>
+          </button>
+          <input type="range" id="volume" min="0" max="100" value="80" aria-label="Volume">
+        </div>
+        <button class="ic-btn" id="btn-sleeve" title="La pochette : tous les titres (P)" aria-label="Pochette"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="14" height="18" rx="1"/><circle cx="17" cy="12" r="5.5"/><circle cx="17" cy="12" r="1.2" class="fill"/></svg></button>
+        <button class="ic-btn" id="btn-video" title="Voir le clip (V)" aria-label="Clip vidéo"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="15" height="14" rx="2"/><path d="M17.5 10l4-2.5v9l-4-2.5"/></svg></button>
+        <button class="ic-btn" id="btn-menu" title="Plus" aria-label="Plus d'options"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" class="fill"/><circle cx="12" cy="12" r="1.6" class="fill"/><circle cx="19" cy="12" r="1.6" class="fill"/></svg></button>
+      </div>
+    </footer>
+
+    <div id="menu" class="pop" hidden>
+      <button data-action="crackle"><span class="sw"></span>Craquements vinyle</button>
+      <button data-action="fullscreen">Plein écran</button>
+      <button data-action="booklet">Le livret (imprimable)</button>
+      <a data-action="playlist" target="_blank" rel="noopener" hidden>Ouvrir la playlist YouTube Music</a>
+      <button data-action="download" hidden>Télécharger le site (hors ligne)</button>
+      <button data-action="replay">Revoir l'ouverture du cadeau</button>
+      <button data-action="edit">Éditer les textes et images</button>
+    </div>
+  </main>
+
+  <!-- ============ Clip YouTube ============ -->
+  <div id="video" class="video--mini" aria-label="Clip vidéo">
+    <div class="video-frame"><div id="yt-player"></div></div>
+    <button class="video-close" aria-label="Réduire le clip">×</button>
+  </div>
+
+  <!-- ============ La pochette ouvrante (liste des titres) ============ -->
+  <div id="gatefold" hidden>
+    <div class="gf-scrim"></div>
+    <div class="gf-stage">
+      <div class="gf-book">
+        <div class="gf-page gf-right">
+          <div class="gf-inner gf-inner-right"></div>
+        </div>
+        <div class="gf-cover">
+          <div class="gf-face gf-front sleeve-art"></div>
+          <div class="gf-face gf-back"><div class="gf-inner gf-inner-left"></div></div>
+        </div>
+      </div>
+      <button class="gf-close" aria-label="Fermer la pochette">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Agrandissement photo -->
+  <div id="lightbox" hidden><img alt=""><button aria-label="Fermer">×</button></div>
+
+  <div id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/audio-fx.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
