@@ -569,24 +569,98 @@
       </button></li>`).join('');
     return `<section class="gf-side"><div class="gf-sidehead"><h4>${esc(sideName(s))}</h4><span>${esc(sideTitle(s))}</span></div><ol class="gf-list">${items}</ol></section>`;
   }
-  function buildGatefold() {
+  /* Les pages : couverture, dédicace, une page par face, dernière page */
+  const bk = { pages: [], pos: 0, dual: true, busy: false };
+  function buildPages() {
     const nSides = Math.ceil(T.length / C.tracksPerSide);
-    const half = Math.ceil(nSides / 2);
-    const mobile = matchMedia('(max-width: 900px)').matches;
-    const dedi = C.dedication ? `<p class="gf-dedi">${esc(C.dedication)}</p>` : '';
-    let left = dedi, right = '';
-    for (let s = 0; s < nSides; s++) { if (mobile || s >= half) right += sideBlock(s); else left += sideBlock(s); }
-    if (mobile) right = dedi + right;
-    $('.gf-inner-left').innerHTML = left;
-    $('.gf-inner-right').innerHTML = right;
-    $$('.gf-list li').forEach((li) => {
+    const pages = [{ label: 'Couverture', make: () => { const d = document.createElement('div'); d.className = 'bk-page sleeve-art'; buildSleeveArt(d); return d; } }];
+    pages.push({ label: 'Dédicace', make: () => paper(`<div class="bk-dedi"><span class="bk-eyebrow">Pour ${esc(C.person)}</span><p>${esc(C.dedication || '')}</p><div class="bk-sign">${esc(C.giftMessage || '')}</div></div>`) });
+    for (let s = 0; s < nSides; s++) pages.push({ label: sideName(s), make: () => paper(sideBlock(s)) });
+    pages.push({ label: 'Fin', make: () => paper(`<div class="bk-end"><img src="assets/qr-code.svg" alt="" onerror="this.remove()"><p>${esc(C.title)}</p><span>${T.length} chansons · ${esc(C.person)}</span></div>`) });
+    return pages;
+  }
+  function paper(html) {
+    const d = document.createElement('div'); d.className = 'bk-page bk-paper';
+    d.innerHTML = `<div class="bk-in">${html}</div>`;
+    $$('.gf-list li', d).forEach((li) => {
       li.classList.toggle('cur', +li.dataset.i === S.idx);
       li.querySelector('button').addEventListener('click', () => { closeGatefold(); setTimeout(() => goTo(+li.dataset.i), 350); });
     });
+    return d;
+  }
+  const bkPage = (i) => (i >= 0 && i < bk.pages.length ? bk.pages[i].make() : null);
+  const bkSlot = (side, node) => { const sl = $(`.bk-${side}`, el.gatefold); sl.replaceChildren(...(node ? [node] : [])); sl.classList.toggle('empty', !node); };
+  const bkCount = () => (bk.dual ? Math.ceil((bk.pages.length + 1) / 2) : bk.pages.length);
+  function bkRender() {
+    if (bk.dual) { bkSlot('l', bkPage(2 * bk.pos - 1)); bkSlot('r', bkPage(2 * bk.pos)); }
+    else { bkSlot('l', null); bkSlot('r', bkPage(bk.pos)); }
+    el.gatefold.classList.toggle('single', !bk.dual);
+    el.gatefold.classList.toggle('at-start', bk.dual && bk.pos === 0);
+    const n = bkCount();
+    $('#bk-prev').disabled = bk.pos <= 0; $('#bk-next').disabled = bk.pos >= n - 1;
+    const dots = $('#bk-dots');
+    dots.innerHTML = Array.from({ length: n }, (_, k) => {
+      const first = bk.dual ? Math.max(0, 2 * k - 1) : k;
+      return `<button class="${k === bk.pos ? 'on' : ''}" data-k="${k}" aria-label="${esc(bk.pages[first].label)}" title="${esc(bk.pages[first].label)}"></button>`;
+    }).join('');
+    $$('button', dots).forEach((b) => b.addEventListener('click', () => bkGo(+b.dataset.k)));
+  }
+  /** Tourne vers la page demandée (une page à la fois, sans backface-visibility : compatible iOS) */
+  async function bkGo(target) {
+    if (bk.busy) return;
+    target = clamp(target, 0, bkCount() - 1);
+    if (target === bk.pos) return;
+    bk.busy = true;
+    while (bk.pos !== target) { await bkTurn(target > bk.pos ? 1 : -1, Math.abs(target - bk.pos) > 1); }
+    bk.busy = false;
+  }
+  async function bkTurn(dir, fast) {
+    const book = $('.bk-book', el.gatefold);
+    const T1 = reduced ? 1 : fast ? 260 : 560;
+    const mk = (cls, node) => { const l = document.createElement('div'); l.className = `bk-leaf ${cls}`; l.appendChild(node); book.appendChild(l); return l; };
+    const pos = bk.pos, np = pos + dir;
+    FX.click();
+    if (!bk.dual) {
+      const cur = bkPage(pos), nxt = bkPage(np);
+      if (dir > 0) {
+        bkSlot('r', nxt);
+        const lf = mk('r', cur);
+        await lf.animate([{ transform: 'rotateY(0)', opacity: 1 }, { transform: 'rotateY(-95deg)', opacity: 0 }], { duration: T1, easing: 'ease-in-out' }).finished.catch(() => {});
+        lf.remove();
+      } else {
+        const lf = mk('r', nxt);
+        await lf.animate([{ transform: 'rotateY(-95deg)', opacity: 0 }, { transform: 'rotateY(0)', opacity: 1 }], { duration: T1, easing: 'ease-in-out' }).finished.catch(() => {});
+        bkSlot('r', nxt); lf.remove();
+      }
+      bk.pos = np; bkRender(); return;
+    }
+    if (dir > 0) {
+      const leaf = mk('r', bkPage(2 * pos));
+      bkSlot('r', bkPage(2 * np));
+      el.gatefold.classList.remove('at-start');
+      await leaf.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-90deg)' }], { duration: T1, easing: 'ease-in' }).finished.catch(() => {});
+      leaf.className = 'bk-leaf l'; leaf.replaceChildren(bkPage(2 * pos + 1));
+      await leaf.animate([{ transform: 'rotateY(90deg)' }, { transform: 'rotateY(0)' }], { duration: T1, easing: 'ease-out' }).finished.catch(() => {});
+      bkSlot('l', bkPage(2 * pos + 1)); leaf.remove();
+    } else {
+      const leaf = mk('l', bkPage(2 * pos - 1));
+      bkSlot('l', bkPage(2 * np - 1));
+      await leaf.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: T1, easing: 'ease-in' }).finished.catch(() => {});
+      leaf.className = 'bk-leaf r'; leaf.replaceChildren(bkPage(2 * np));
+      await leaf.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0)' }], { duration: T1, easing: 'ease-out' }).finished.catch(() => {});
+      bkSlot('r', bkPage(2 * np)); leaf.remove();
+    }
+    bk.pos = np; bkRender();
   }
   function openGatefold() {
-    if (S.phase !== 'play') return;
-    buildGatefold();
+    if (S.phase !== 'play' || !el.gatefold.hidden) return;
+    bk.pages = buildPages();
+    bk.dual = !matchMedia('(max-width: 900px)').matches;
+    // s'ouvre sur la page de la face en cours
+    const face = 2 + (T[S.idx] ? T[S.idx].sideIndex : 0);
+    bk.pos = bk.dual ? Math.ceil(face / 2) : face;
+    bk.busy = false;
+    bkRender();
     el.gatefold.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => el.gatefold.classList.add('open')));
     FX.click();
@@ -594,11 +668,23 @@
   function closeGatefold() {
     if (el.gatefold.hidden) return;
     el.gatefold.classList.remove('open');
-    setTimeout(() => { el.gatefold.hidden = true; }, 1300);
+    setTimeout(() => { el.gatefold.hidden = true; }, 700);
   }
   $('#btn-sleeve').addEventListener('click', openGatefold);
+  $('#dock').addEventListener('click', openGatefold);
   $('.gf-close').addEventListener('click', closeGatefold);
   $('.gf-scrim').addEventListener('click', closeGatefold);
+  $('#bk-prev').addEventListener('click', () => bkGo(bk.pos - 1));
+  $('#bk-next').addEventListener('click', () => bkGo(bk.pos + 1));
+  (function swipe() {
+    const st = $('.bk-book', el.gatefold); let x0 = null, y0 = 0;
+    st.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; });
+    st.addEventListener('pointerup', (e) => {
+      if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) bkGo(bk.pos + (dx < 0 ? 1 : -1));
+    });
+    st.addEventListener('pointercancel', () => { x0 = null; });
+  })();
 
   /* ---------------------------------------------------------------
      Clip vidéo : vignette dans la barre de lecture, ou grand écran
@@ -640,9 +726,11 @@
   const pl = $('[data-action="playlist"]', el.menu);
   if (C.youtubePlaylist) { pl.href = /^https?:/.test(C.youtubePlaylist) ? C.youtubePlaylist : `https://music.youtube.com/playlist?list=${C.youtubePlaylist}`; pl.hidden = false; }
   const dl = $('[data-action="download"]', el.menu);
+  const dlc = $('#dl-corner');
   if (location.protocol.startsWith('http')) {
-    fetch('rv40-hors-ligne.zip', { method: 'HEAD' }).then((r) => { if (r.ok) dl.hidden = false; }).catch(() => {});
+    fetch('rv40-hors-ligne.zip', { method: 'HEAD' }).then((r) => { if (r.ok) { dl.hidden = false; dlc.hidden = false; } }).catch(() => {});
   }
+  dlc.addEventListener('click', () => toast('Téléchargement lancé. Dézippe le dossier puis ouvre « Lancer RV40 ».', 7000));
   dl.addEventListener('click', () => { const a = document.createElement('a'); a.href = 'rv40-hors-ligne.zip'; a.download = 'RV40.zip'; a.click(); toast('Téléchargement lancé. Dézippe le dossier puis ouvre « Lancer RV40 ».', 7000); });
 
   function toggleFullscreen() {
@@ -666,6 +754,7 @@
     if (S.phase === 'gift' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openGift(); return; }
     if (S.phase === 'intro' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); startRecord(); return; }
     if (S.phase !== 'play') return;
+    if (!el.gatefold.hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { bkGo(bk.pos + (e.key === 'ArrowRight' ? 1 : -1)); return; }
     switch (e.key) {
       case ' ': case 'k': e.preventDefault(); togglePlay(); break;
       case 'ArrowRight': case 'n': next(); break;
@@ -754,6 +843,13 @@
     prefs.opened = true; savePrefs();
   }
   $('#giftbox').addEventListener('click', openGift);
+  // la boîte suit doucement le pointeur (effet de volume)
+  addEventListener('pointermove', (e) => {
+    if (S.phase !== 'gift' || e.pointerType === 'touch' || opening) return;
+    const g = $('.gb-3d'); if (!g) return;
+    g.style.setProperty('--ry', `${-30 + (e.clientX / innerWidth - .5) * 26}deg`);
+    g.style.setProperty('--rx', `${-22 + (e.clientY / innerHeight - .5) * -12}deg`);
+  });
 
   function renderIntroState() {
     const t = T[S.idx];
@@ -811,11 +907,12 @@
     const anim = fly.animate(frames, { duration: dur, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
 
     // la pochette va se ranger dans le bouton « pochette »
-    const pb = $('#btn-sleeve').getBoundingClientRect();
+    const pb = $('#dock').getBoundingClientRect();
     const hs = hero.offsetWidth;
+    const sc = pb.height / hs;
     hero.animate([
       { transform: hero.style.transform, opacity: 1 },
-      { transform: `translate(${pb.left + pb.width / 2 - hs * 0.04}px, ${pb.top + pb.height / 2 - hs * 0.04}px) scale(.08) rotate(-10deg)`, opacity: 0 },
+      { transform: `translate(${pb.left + pb.width / 2 - hs * sc / 2}px, ${pb.top + pb.height / 2 - hs * sc / 2}px) scale(${sc}) rotate(-3deg)`, opacity: 0 },
     ], { duration: reduced ? 300 : 1300, delay: arc ? 500 : 150, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
 
     await anim.finished.catch(() => {});

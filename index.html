@@ -38,27 +38,31 @@
     <button class="giftbox" id="giftbox" aria-label="Ouvrir le cadeau">
       <span class="gb-shadow"></span>
       <span class="gb-light"></span>
-      <span class="gb-body">
-        <span class="gb-ribbon-v"></span>
-        <span class="gb-ribbon-h"></span>
-      </span>
-      <span class="gb-lid">
-        <span class="gb-ribbon-v"></span>
-        <svg class="gb-bow" viewBox="0 0 200 110" aria-hidden="true">
-          <defs>
-            <linearGradient id="bowg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f6dca4"/>
-              <stop offset=".45" stop-color="#d4a85c"/>
-              <stop offset="1" stop-color="#8f6a2e"/>
-            </linearGradient>
-          </defs>
-          <path d="M100 70 C 60 10, 10 10, 18 52 C 24 82, 70 80, 100 70Z" fill="url(#bowg)"/>
-          <path d="M100 70 C 140 10, 190 10, 182 52 C 176 82, 130 80, 100 70Z" fill="url(#bowg)"/>
-          <path d="M96 72 L 70 108 L 84 106 L 92 96Z M104 72 L 130 108 L 116 106 L 108 96Z" fill="#b48a45"/>
-          <ellipse cx="100" cy="70" rx="15" ry="13" fill="#e9c784"/>
-          <path d="M40 40 C 60 40, 80 55, 96 66" stroke="#fff3" stroke-width="3" fill="none"/>
-          <path d="M160 40 C 140 40, 120 55, 104 66" stroke="#fff2" stroke-width="3" fill="none"/>
-        </svg>
+      <span class="gb-3d">
+        <span class="gb-body">
+          <i class="f front"><b class="rv"></b></i>
+          <i class="f right"><b class="rv"></b></i>
+          <i class="f top inside"></i>
+        </span>
+        <span class="gb-lid">
+          <i class="f front"><b class="rv"></b></i>
+          <i class="f right"><b class="rv"></b></i>
+          <i class="f top"><b class="rv"></b><b class="rh"></b></i>
+          <svg class="gb-bow" viewBox="0 0 200 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="bowg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e2b0"/><stop offset=".45" stop-color="#d4a85c"/><stop offset="1" stop-color="#8a6429"/></linearGradient>
+              <linearGradient id="bowg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c887"/><stop offset=".6" stop-color="#b8883f"/><stop offset="1" stop-color="#6e4e1d"/></linearGradient>
+            </defs>
+            <path d="M100 78 C 62 6, 6 8, 14 56 C 20 92, 72 90, 100 78Z" fill="url(#bowg)"/>
+            <path d="M100 78 C 138 6, 194 8, 186 56 C 180 92, 128 90, 100 78Z" fill="url(#bowg2)"/>
+            <path d="M96 76 C 70 40, 40 30, 28 50 C 44 44, 70 56, 96 76Z" fill="#fff" opacity=".18"/>
+            <path d="M104 76 C 130 40, 160 30, 172 50 C 156 44, 130 56, 104 76Z" fill="#000" opacity=".12"/>
+            <path d="M94 82 L 62 118 L 80 114 L 92 102Z" fill="#a67a38"/>
+            <path d="M106 82 L 138 118 L 120 114 L 108 102Z" fill="#8c6529"/>
+            <ellipse cx="100" cy="78" rx="17" ry="15" fill="url(#bowg)"/>
+            <ellipse cx="97" cy="74" rx="8" ry="6" fill="#fff" opacity=".28"/>
+          </svg>
+        </span>
       </span>
       <span class="gb-tag"><span data-bind="person">Romain</span><b>40</b></span>
     </button>
@@ -98,7 +102,7 @@
     <section id="deck-wrap">
       <div id="deck" class="deck">
         <div class="deck-plinth">
-          <div class="deck-brand" data-bind="title">RV40</div>
+          <div class="deck-plate"><b>THORENS</b><i>TD 402 DD</i></div>
           <div class="deck-platter">
             <div class="deck-platter-rim"></div>
             <div id="record" class="vinyl">
@@ -125,8 +129,9 @@
             <button class="deck-btn" data-speed="45" aria-label="45 tours">45</button>
           </div>
           <div class="deck-led"></div>
+          <div class="deck-knob" aria-hidden="true"></div>
         </div>
-        <div class="deck-feet"><span></span><span></span></div>
+        <div class="deck-feet"><span></span><span></span><span></span><span></span></div>
       </div>
     </section>
 
@@ -212,18 +217,29 @@
     <button class="video-close" aria-label="Réduire le clip">×</button>
   </div>
 
-  <!-- ============ La pochette ouvrante (liste des titres) ============ -->
+  <!-- ============ La pochette posée sur le côté (toujours accessible) ============ -->
+  <button id="dock" class="sleeve-dock" aria-label="Ouvrir la pochette : toutes les faces et tous les titres" title="La pochette (P)">
+    <span class="sleeve-art"></span><span class="dock-label">Pochette</span>
+  </button>
+
+  <!-- Téléchargement du site, toujours visible dans le coin -->
+  <a id="dl-corner" class="dl-corner" href="rv40-hors-ligne.zip" download="RV40.zip" hidden aria-label="Télécharger le site pour l'écouter hors ligne" title="Télécharger le site (hors ligne)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg><span>Télécharger le site</span>
+  </a>
+
+  <!-- ============ La pochette ouvrante : un livre dont on tourne les pages ============ -->
   <div id="gatefold" hidden>
     <div class="gf-scrim"></div>
     <div class="gf-stage">
-      <div class="gf-book">
-        <div class="gf-page gf-right">
-          <div class="gf-inner gf-inner-right"></div>
-        </div>
-        <div class="gf-cover">
-          <div class="gf-face gf-front sleeve-art"></div>
-          <div class="gf-face gf-back"><div class="gf-inner gf-inner-left"></div></div>
-        </div>
+      <div class="bk-book">
+        <div class="bk-slot bk-l"></div>
+        <div class="bk-slot bk-r"></div>
+        <div class="bk-spine"></div>
+      </div>
+      <div class="bk-nav">
+        <button class="bk-arrow" id="bk-prev" aria-label="Page précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="bk-dots" id="bk-dots"></div>
+        <button class="bk-arrow" id="bk-next" aria-label="Page suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <button class="gf-close" aria-label="Fermer la pochette">Fermer</button>
     </div>
