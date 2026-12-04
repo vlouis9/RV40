@@ -27,6 +27,8 @@ jobs:
         run: |
           mkdir -p _site /tmp/zip/RV40
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ _site/
+          # évite que le navigateur garde d'anciennes versions des fichiers
+          for f in _site/index.html _site/livret.html; do sed -i -E "s#(src|href)=\"((js|css)/[^\"?]+)\"#\\1=\"\\2?v=${GITHUB_SHA::7}\"#g" "$f"; done
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' ./ /tmp/zip/RV40/
           chmod +x "/tmp/zip/RV40/Lancer RV40 (Mac).command"
           (cd /tmp/zip && zip -qr -X rv40-hors-ligne.zip RV40)
