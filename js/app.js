@@ -782,7 +782,7 @@
     const heroRec = $('.hero-record', hero);
     const fly = heroRec.cloneNode(true);
     fly.classList.add('flying-record');
-    Object.assign(fly.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, inset: 'auto', transform: 'none', transition: 'none', margin: 0 });
+    Object.assign(fly.style, { inset: 'auto', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, transform: 'none', transition: 'none', margin: 0 });
     $('.v-spin', fly).style.transition = 'none';
     $('.v-spin', fly).style.transform = `rotate(${angle}deg)`;
     document.body.appendChild(fly);
