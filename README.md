@@ -4,7 +4,7 @@ Le site-cadeau des 40 ans de Romain : une platine vinyle virtuelle qui joue une 
 
 **Le parcours**
 1. **Le cadeau** : un paquet à ouvrir (le ruban se défait, le couvercle s'envole, une pluie de confettis).
-2. **La pochette** : la compilation sort du paquet. On clique sur « Sortir le vinyle » : le disque glisse hors de la pochette, vole jusqu'à la platine, le bras se pose et la musique démarre.
+2. **La pochette** : la compilation sort du paquet. On **attrape le disque à la main** et on le tire hors de la pochette. On le fait ensuite glisser jusqu'à la platine, dont le plateau s'illumine. Une fois le disque posé, le bras descend et la musique démarre. Lâché ailleurs, le disque retourne dans sa pochette. Pour qui préfère, le bouton « Sortir le vinyle » (ou un simple toucher sur la pochette) fait tout automatiquement.
 3. **La platine** : à chaque titre, le fond d'écran prend les couleurs de la pochette de l'album. Le souvenir s'affiche avec l'âge de Romain et le lieu. Une frise de 1986 à aujourd'hui permet de voyager dans le temps.
 
 **Les détails « vrai vinyle »**

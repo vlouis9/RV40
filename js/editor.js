@@ -26,7 +26,6 @@
  *   memoryYear, place           → année et lieu du souvenir
  *   headline                    → titre court du souvenir
  *   text                        → le souvenir
- *   author                      → qui raconte (signature)
  *   youtube                     → lien ou identifiant YouTube
  *   audio                       → (optionnel) fichier audio local, ex. "music/01.mp3"
  *   start / end                 → (optionnel) début / fin en secondes
@@ -94,7 +93,7 @@
   }
   $$('.nav-item').forEach((b) => b.addEventListener('click', () => select(b.dataset.i)));
   $('#b-add').addEventListener('click', () => {
-    doc.tracks.push({ title: 'Nouvelle chanson', artist: '', album: '', year: '', memoryYear: '', place: '', headline: '', text: '', author: '', youtube: '', cover: '', photos: [] });
+    doc.tracks.push({ title: 'Nouvelle chanson', artist: '', album: '', year: '', memoryYear: '', place: '', headline: '', text: '', youtube: '', cover: '', photos: [] });
     touch(); select(doc.tracks.length - 1);
   });
 
@@ -179,8 +178,7 @@
         </div>
         <div class="sec">Le souvenir</div>
         ${field('Année du souvenir', 'memoryYear', t.memoryYear, { cls: 's3', type: 'number' })}
-        ${field('Lieu', 'place', t.place, { cls: 's4' })}
-        ${field('Raconté par', 'author', t.author, { cls: 's4' })}
+        ${field('Lieu', 'place', t.place, { cls: 's8' })}
         ${field('Titre du souvenir', 'headline', t.headline, { cls: 's12' })}
         ${field('Le souvenir', 'text', t.text, { cls: 's12', type: 'area' })}
         <div class="sec">Images</div>

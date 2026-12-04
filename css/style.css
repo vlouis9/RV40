@@ -333,7 +333,7 @@ body.phase-intro #hero { pointer-events: auto; cursor: pointer; }
 }
 .hero-dedication { margin: 0; font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(16px, 1.5vw, 20px); color: var(--ink-2); line-height: 1.5; }
 .btn-pill {
-  position: relative; margin-top: 6px; padding: 14px 30px; border-radius: 999px;
+  position: relative; margin-top: 2px; padding: 14px 30px; border-radius: 999px;
   font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #1d140a;
   background: linear-gradient(180deg, #f6deaa, #d3a45a);
   box-shadow: 0 10px 30px rgba(217,178,115,.35), inset 0 1px 0 rgba(255,255,255,.6);
@@ -342,6 +342,19 @@ body.phase-intro #hero { pointer-events: auto; cursor: pointer; }
 .btn-pill:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 40px rgba(217,178,115,.5), inset 0 1px 0 rgba(255,255,255,.6); }
 .btn-pill::after { content: ""; position: absolute; inset: -6px; border-radius: inherit; border: 1px solid rgba(217,178,115,.5); animation: ring 2.4s ease-out infinite; }
 @keyframes ring { from { transform: scale(.95); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+
+#hero { touch-action: none; user-select: none; -webkit-user-select: none; }
+body.phase-intro #hero { cursor: grab; }
+body.phase-intro #hero:active { cursor: grabbing; }
+.hero-hint { display: flex; align-items: center; gap: 12px; margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); text-align: left; }
+.hero-hint svg { width: 30px; height: 30px; flex: none; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; animation: swipe 2.4s ease-in-out infinite; }
+@keyframes swipe { 0%, 100% { transform: translateX(6px); } 50% { transform: translateX(-8px); } }
+.flying-record.lifted { filter: drop-shadow(0 50px 45px rgba(0,0,0,.55)) !important; cursor: grabbing; }
+/* zone de dépôt : le plateau s'illumine pendant qu'on tient le disque */
+.deck-platter::after { content: ""; position: absolute; inset: -3%; border-radius: 50%; pointer-events: none; opacity: 0; box-shadow: 0 0 0 2px rgba(243,219,166,.0); transition: opacity .4s, box-shadow .4s; }
+body.dragging-record .deck-platter::after { opacity: 1; box-shadow: 0 0 0 2px rgba(243,219,166,.45), 0 0 40px rgba(217,178,115,.25); animation: target 1.6s ease-in-out infinite; }
+body.dragging-record .deck-platter.hot::after { box-shadow: 0 0 0 3px rgba(243,219,166,.9), 0 0 60px rgba(217,178,115,.5); animation: none; }
+@keyframes target { 50% { box-shadow: 0 0 0 2px rgba(243,219,166,.15), 0 0 20px rgba(217,178,115,.1); } }
 
 /* disque volant (de la pochette vers la platine) */
 .flying-record { position: fixed; z-index: 40; pointer-events: none; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
@@ -489,8 +502,6 @@ body.phase-intro #hero { pointer-events: auto; cursor: pointer; }
 .st-memory::before { content: "“"; position: absolute; top: -.28em; left: 16px; font-family: var(--serif); font-size: 84px; line-height: 1; color: var(--accent); opacity: .7; }
 .st-headline { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(19px, 1.7vw, 24px); margin: 0 0 10px; color: var(--ink); }
 .st-text { margin: 0; font-size: clamp(15px, 1.12vw, 17px); line-height: 1.7; color: var(--ink-2); white-space: pre-line; }
-.st-author { margin: 14px 0 0; text-align: right; font-family: var(--hand); font-size: 26px; line-height: 1; color: var(--accent); }
-.st-author:empty { display: none; }
 .st-download {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 18px 10px 14px; border-radius: 99px;
   font-size: 13px; font-weight: 600; letter-spacing: .04em; color: #1d140a; text-decoration: none;
@@ -676,7 +687,6 @@ body.video-open::after { content: ""; position: fixed; inset: 0; z-index: 34; ba
   .st-head .st-count { flex: none; }
   .st-era { gap: 12px; }
   .st-text { font-size: 15px; line-height: 1.65; }
-  .st-author { font-size: 23px; }
   .st-memory::before { font-size: 64px; }
   .polaroid { width: 96px; }
   .tp-buttons { gap: 6px; }
@@ -703,7 +713,7 @@ body.video-open::after { content: ""; position: fixed; inset: 0; z-index: 34; ba
   .tl-start, .tl-end { display: none; }
   #hero { --sleeve: min(56vw, 27vh); }
   .hero-dedication { display: none; }
-  #hero-cta .eyebrow { font-size: 10px; letter-spacing: .25em; }
+  #hero-cta .eyebrow { display: none; }
   #hero-cta { gap: 8px; }
   .gf-stage { --sleeve: 92vw; }
   .gf-book { width: var(--sleeve); height: 80vh; transform: translateY(30px); }

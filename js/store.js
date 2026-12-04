@@ -51,7 +51,7 @@
     }, data.config || {});
     c.tracksPerSide = Math.max(1, parseInt(c.tracksPerSide, 10) || 10);
     data.tracks = (data.tracks || []).map((t, i) => {
-      const tr = Object.assign({ title: '', artist: '', album: '', year: '', memoryYear: '', place: '', headline: '', text: '', author: '', youtube: '', audio: '', cover: '', photos: [] }, t);
+      const tr = Object.assign({ title: '', artist: '', album: '', year: '', memoryYear: '', place: '', headline: '', text: '', youtube: '', audio: '', cover: '', photos: [] }, t);
       tr.index = i;
       tr.n = i + 1;
       tr.videoId = youtubeId(tr.youtube);

@@ -254,7 +254,6 @@
     $('.st-artist').innerHTML = `${esc(t.artist)}${info ? ` <span>— ${esc(info)}</span>` : ''}`;
     $('.st-headline').textContent = t.headline || '';
     $('.st-text').textContent = t.text || '';
-    $('.st-author').textContent = t.author ? `— ${t.author}` : '';
     renderDownload(t);
     $('.st-photos').innerHTML = t.photos.map((p, i) => `<button class="polaroid" style="--r:${[-3, 2.5, -1.5, 3][i % 4]}deg" data-src="${esc(p)}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join('');
     $('.story-inner').scrollTop = 0;
@@ -767,36 +766,49 @@
 
   /* ---- 2. sortir le vinyle et le poser sur la platine ---- */
   let starting = false;
-  async function startRecord() {
-    if (starting || S.phase !== 'intro') return; starting = true;
+
+  /** Préparation commune (doit être appelée pendant le geste : déverrouille le son sur mobile) */
+  function beginStart() {
+    starting = true;
     FX.unlock();
-    const t = T[S.idx];
     S.wantPlay = true;
-    engine.prime(t);                     // préchargement + déverrouillage du son sur mobile
-
+    engine.prime(T[S.idx]);
     heroCta.classList.remove('show');
-    hero.classList.remove('peek'); hero.classList.add('out');
-    FX.click();
-    await sleep(reduced ? 100 : 1250);
+    hero.classList.remove('peek');
+  }
 
-    // le disque quitte la pochette et vole jusqu'au plateau
+  /** Crée le disque « volant » à l'endroit du disque de la pochette */
+  function makeFly(rect, angle) {
     const heroRec = $('.hero-record', hero);
-    const from = heroRec.getBoundingClientRect();
-    const to = el.record.getBoundingClientRect();
     const fly = heroRec.cloneNode(true);
     fly.classList.add('flying-record');
-    Object.assign(fly.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`, inset: 'auto', transform: 'none', transition: 'none', margin: 0 });
-    $('.v-spin', fly).style.transform = 'rotate(-140deg)';
+    Object.assign(fly.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, inset: 'auto', transform: 'none', transition: 'none', margin: 0 });
+    $('.v-spin', fly).style.transition = 'none';
+    $('.v-spin', fly).style.transform = `rotate(${angle}deg)`;
     document.body.appendChild(fly);
     heroRec.style.visibility = 'hidden';
+    return fly;
+  }
+
+  /** Le disque rejoint le plateau, la pochette se range, le bras se pose : lecture */
+  async function landOnPlatter(fly, { arc = true } = {}) {
+    const from = fly.getBoundingClientRect();
+    const to = el.record.getBoundingClientRect();
     const dx = to.left - from.left, dy = to.top - from.top;
     const sx = to.width / from.width, sy = to.height / from.width;
-    const anim = fly.animate([
+    const dist = Math.hypot(dx, dy);
+    const dur = reduced ? 300 : arc ? 1500 : clamp(300 + dist * 1.4, 450, 900);
+    const frames = arc ? [
       { transform: 'translate(0,0) scale(1,1)', filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.6))' },
       { transform: `translate(${dx * 0.55}px, ${dy * 0.5 - 60}px) scale(${(1 + sx) / 2 * 1.08}, ${(1 + sy) / 2 * 1.08})`, filter: 'drop-shadow(0 60px 50px rgba(0,0,0,.5))', offset: 0.55 },
       { transform: `translate(${dx}px, ${dy}px) scale(${sx * 1.02}, ${sy * 1.02})`, filter: 'drop-shadow(0 12px 14px rgba(0,0,0,.6))', offset: 0.88 },
       { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, filter: 'drop-shadow(0 4px 6px rgba(0,0,0,.6))' },
-    ], { duration: reduced ? 300 : 1500, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    ] : [
+      { transform: 'translate(0,0) scale(1,1)', filter: 'drop-shadow(0 40px 40px rgba(0,0,0,.5))' },
+      { transform: `translate(${dx}px, ${dy}px) scale(${sx * 1.03}, ${sy * 1.03})`, filter: 'drop-shadow(0 12px 14px rgba(0,0,0,.6))', offset: 0.8 },
+      { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, filter: 'drop-shadow(0 4px 6px rgba(0,0,0,.6))' },
+    ];
+    const anim = fly.animate(frames, { duration: dur, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
 
     // la pochette va se ranger dans le bouton « pochette »
     const pb = $('#btn-sleeve').getBoundingClientRect();
@@ -804,10 +816,11 @@
     hero.animate([
       { transform: hero.style.transform, opacity: 1 },
       { transform: `translate(${pb.left + pb.width / 2 - hs * 0.04}px, ${pb.top + pb.height / 2 - hs * 0.04}px) scale(.08) rotate(-10deg)`, opacity: 0 },
-    ], { duration: reduced ? 300 : 1500, delay: 500, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    ], { duration: reduced ? 300 : 1300, delay: arc ? 500 : 150, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
 
     await anim.finished.catch(() => {});
     FX.click();
+    el.body.classList.remove('dragging-record');
     el.record.classList.remove('hidden');
     spin.angle = 220;
     fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).finished.then(() => fly.remove());
@@ -818,8 +831,102 @@
     const token = ++S.token;
     await dropNeedle(token);
   }
-  hero.addEventListener('click', startRecord);
+
+  /** Version automatique (bouton) : le disque sort tout seul et vole jusqu'à la platine */
+  async function startRecord() {
+    if (starting || S.phase !== 'intro') return;
+    beginStart();
+    hero.classList.add('out');
+    FX.click();
+    await sleep(reduced ? 100 : 1250);
+    const fly = makeFly($('.hero-record', hero).getBoundingClientRect(), -140);
+    await landOnPlatter(fly, { arc: true });
+  }
   $('#btn-start').addEventListener('click', startRecord);
+
+  /**
+   * Version manuelle : on tire le disque hors de la pochette (vers la gauche),
+   * puis on le fait glisser jusqu'au plateau. Lâché ailleurs, il retourne dans sa pochette.
+   * Un simple toucher sur la pochette lance la version automatique.
+   */
+  (function manualRecord() {
+    let drag = null;
+    const platter = $('.deck-platter');
+    const targetRect = () => el.record.getBoundingClientRect();
+    const overTarget = (cx, cy) => { const r = targetRect(); return Math.hypot(cx - (r.left + r.width / 2), cy - (r.top + r.height / 2)) < r.width * 0.5; };
+
+    hero.addEventListener('pointerdown', (e) => {
+      if (starting || S.phase !== 'intro' || drag) return;
+      e.preventDefault();
+      const rec = $('.hero-record', hero).getBoundingClientRect();
+      drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, rec, fly: null, inSleeve: true, moved: 0, ox: 0, oy: 0 };
+      hero.setPointerCapture(e.pointerId);
+    });
+
+    hero.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+      if (drag.moved < 6) return;
+      if (!drag.fly) {
+        FX.unlock();
+        hero.classList.remove('peek');
+        heroCta.classList.remove('show');
+        drag.fly = makeFly(drag.rec, -20);
+        drag.fly.style.zIndex = 29;          // encore derrière la pochette
+        el.body.classList.add('dragging-record');
+      }
+      const f = drag.fly, w = drag.rec.width;
+      if (drag.inSleeve) {
+        // le disque ne peut sortir que par l'ouverture de la pochette (à gauche)
+        const pull = clamp(dx, -w * 0.95, 0);
+        f.style.left = `${drag.rec.left + pull}px`;
+        $('.v-spin', f).style.transform = `rotate(${-20 + pull * 0.6}deg)`;
+        if (pull < -w * 0.62) {
+          drag.inSleeve = false;
+          f.style.zIndex = 40;
+          f.classList.add('lifted');
+          FX.click();
+          // on garde le point de prise du disque sous le doigt
+          drag.ox = e.clientX - (drag.rec.left + pull); drag.oy = e.clientY - drag.rec.top;
+        }
+      } else {
+        f.style.left = `${e.clientX - drag.ox}px`;
+        f.style.top = `${e.clientY - drag.oy}px`;
+        const r = f.getBoundingClientRect();
+        platter.classList.toggle('hot', overTarget(r.left + r.width / 2, r.top + r.height / 2));
+      }
+    });
+
+    const end = async (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag; drag = null;
+      platter.classList.remove('hot');
+      if (!d.fly) { if (e.type === 'pointerup') startRecord(); return; }   // simple toucher
+      const r = d.fly.getBoundingClientRect();
+      if (!d.inSleeve && e.type === 'pointerup' && overTarget(r.left + r.width / 2, r.top + r.height / 2)) {
+        beginStart();                           // pendant le geste : son déverrouillé
+        d.fly.classList.remove('lifted');
+        await landOnPlatter(d.fly, { arc: false });
+        return;
+      }
+      // retour dans la pochette
+      el.body.classList.remove('dragging-record');
+      d.fly.style.zIndex = d.inSleeve ? 29 : 40;
+      const back = d.fly.animate([
+        { transform: 'translate(0,0)' },
+        { transform: `translate(${d.rec.left - r.left}px, ${d.rec.top - r.top}px)` },
+      ], { duration: 550, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+      setTimeout(() => { d.fly.style.zIndex = 29; }, 300);
+      await back.finished.catch(() => {});
+      d.fly.remove();
+      $('.hero-record', hero).style.visibility = '';
+      hero.classList.add('peek');
+      heroCta.classList.add('show');
+    };
+    hero.addEventListener('pointerup', end);
+    hero.addEventListener('pointercancel', end);
+  })();
 
   function setPhase(p) {
     S.phase = p;

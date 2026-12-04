@@ -99,7 +99,6 @@
         <h2>${esc(t.title)}</h2><p class="art">${esc(t.artist)}${t.album ? ' — ' + esc(t.album) : ''}${t.year ? ', ' + esc(t.year) : ''}</p>
         ${t.headline ? `<h3>${esc(t.headline)}</h3>` : ''}
         <p class="txt">${esc(t.text)}</p>
-        ${t.author ? `<p class="by">— ${esc(t.author)}</p>` : ''}
         ${t.photos.length ? `<div class="photos">${t.photos.slice(0, 4).map((p) => `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}
         <div class="folio"><span>${esc(C.title)}</span><span>${String(t.n).padStart(2, '0')} / ${T.length}</span></div></section>`;
     });
