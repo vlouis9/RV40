@@ -41,7 +41,7 @@ Le site n'a besoin d'aucune installation ni d'aucun outil de compilation. Ce son
 
 1. Fusionner cette branche dans `main`.
 2. Sur GitHub, aller dans **Settings → Pages**. Sous **Build and deployment → Source**, choisir **GitHub Actions**.
-3. À chaque modification de `main`, le site est publié automatiquement en 1 à 2 minutes. L'adresse est **https://vlouis9.github.io/rv40/**. Le QR code fourni pointe vers cette adresse.
+3. À chaque modification de `main`, le site est publié automatiquement en 1 à 2 minutes. L'adresse est **https://vlouis9.github.io/RV40/** (attention aux majuscules : `RV40`). Le QR code fourni pointe vers cette adresse.
 
 > ⚠️ Le dépôt est actuellement **privé**. GitHub Pages sur un dépôt privé demande un compte GitHub payant (Pro). Sinon, il faut passer le dépôt en public (Settings → General → Danger Zone → Change visibility).
 > Si l'adresse finale est différente, il faut régénérer le QR code (n'importe quel générateur de QR code fait l'affaire) et remplacer `assets/qr-code.svg` / `.png`.

@@ -684,6 +684,15 @@
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) bkGo(bk.pos + (dx < 0 ? 1 : -1));
     });
     st.addEventListener('pointercancel', () => { x0 = null; });
+    // défilement horizontal (trackpad, molette latérale) : une page par geste
+    let acc = 0, lock = false;
+    el.gatefold.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (lock) return;
+      acc += e.deltaX;
+      if (Math.abs(acc) > 40) { const d = acc > 0 ? 1 : -1; acc = 0; lock = true; bkGo(bk.pos + d); setTimeout(() => { lock = false; }, 900); }
+    }, { passive: false });
   })();
 
   /* ---------------------------------------------------------------

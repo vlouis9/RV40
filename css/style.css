@@ -683,7 +683,7 @@ body.video-open::after { content: ""; position: fixed; inset: 0; z-index: 34; ba
 #gatefold.open .gf-scrim { opacity: 1; }
 .gf-stage { --pg: min(78vh, 44vw, 700px); position: relative; display: grid; justify-items: center; gap: 22px; opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .5s, transform .6s var(--ease-out); }
 #gatefold.open .gf-stage { opacity: 1; transform: none; }
-.bk-book { position: relative; width: calc(var(--pg) * 2); height: var(--pg); perspective: 2400px; }
+.bk-book { touch-action: pan-y; overscroll-behavior: contain; position: relative; width: calc(var(--pg) * 2); height: var(--pg); perspective: 2400px; }
 .bk-slot, .bk-leaf { position: absolute; top: 0; width: 50%; height: 100%; }
 .bk-l { left: 0; } .bk-r { left: 50%; }
 .bk-slot.empty { visibility: hidden; }
