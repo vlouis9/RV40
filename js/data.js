@@ -573,7 +573,7 @@ window.RV40_DATA = {
       "memoryYear": 2026,
       "place": "Singapour",
       "headline": "New Generation",
-      "text": "Parce qu’on ne pouvait pas concluure cette compilation sans suivre la trend du moment, cette musique a été conçue par un petit artiste local pour célébrer 40 ans de souvenirs et de styles musicaux. Joyeux anniversaire Romain !",
+      "text": "Parce qu’on ne pouvait pas conclure cette compilation sans suivre la trend du moment, cette musique a été conçue par un petit artiste local pour célébrer 40 ans de souvenirs et de styles musicaux. Joyeux anniversaire Romain !",
       "youtube": "",
       "cover": "assets/covers/40-la-chanson-de-tes-40-ans-aiway0.jpg",
       "photos": [],
