@@ -26,7 +26,7 @@ Le site-cadeau des 40 ans de Romain : une platine vinyle virtuelle qui joue une 
 | `index.html` | le site |
 | `js/data.js` | **tout le contenu** : textes, liens YouTube, images |
 | `editeur.html` | l'éditeur pour la famille |
-| `livret.html` | le livret imprimable (A5, avec le QR code) |
+| `livret.html` | le livret imprimable (format pochette 33 tours 315 × 315 mm, un fond par page, avec le QR code) |
 | `assets/covers/` | les pochettes d'album (une par titre) |
 | `assets/photos/` | les photos ajoutées par l'éditeur |
 | `assets/qr-code.svg` / `.png` | le QR code du site, pour le vinyle ou la pochette |

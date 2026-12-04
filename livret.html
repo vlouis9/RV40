@@ -7,62 +7,94 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/fonts.css">
   <style>
-    :root { --ink: #2a2118; --muted: #8a7b68; --gold: #a9792f; --paper: #f7f1e6; --serif: 'Fraunces', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif; --hand: 'Caveat', cursive; }
+    :root { --ink: #2a2118; --muted: #8a7b68; --gold: #a9792f; --paper: #f7f1e6; --serif: 'Fraunces', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif; --hand: 'Caveat', cursive; --z: 1; }
     * { box-sizing: border-box; }
     body { margin: 0; background: #2b241d; color: var(--ink); font-family: var(--sans); }
-    .bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; justify-content: center; align-items: center; padding: 12px; background: rgba(20,16,12,.92); color: #eadfcb; font-size: 14px; }
+    .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; padding: 12px; background: rgba(20,16,12,.94); color: #eadfcb; font-size: 14px; }
     .bar button, .bar a { font: inherit; color: #1d140a; background: linear-gradient(#f6deaa, #d3a45a); border: 0; border-radius: 99px; padding: 8px 18px; cursor: pointer; text-decoration: none; font-weight: 600; }
     .bar a.ghost { background: none; color: #eadfcb; border: 1px solid #6b5b48; }
+    .bar select { font: inherit; padding: 7px 10px; border-radius: 8px; background: #2b241d; color: #eadfcb; border: 1px solid #6b5b48; }
     .pages { display: grid; justify-content: center; gap: 28px; padding: 28px 12px 60px; }
-    .page { width: 148mm; min-height: 210mm; padding: 16mm 15mm; background: var(--paper); box-shadow: 0 20px 50px rgba(0,0,0,.45); position: relative; overflow: hidden; display: flex; flex-direction: column; }
-    .page::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 0%, transparent 60%, rgba(120,90,40,.08)); }
-    .cover { background: #15100c; color: #f3ece0; justify-content: space-between; padding: 0; }
-    .cover .mosaic { position: absolute; inset: -4%; display: grid; grid-template-columns: repeat(7, 1fr); transform: rotate(-8deg) scale(1.25); opacity: .55; }
+
+    /* Format pochette de vinyle 33 tours : 315 x 315 mm (carré) */
+    .page { zoom: var(--z); width: 315mm; height: 315mm; padding: 18mm; background: var(--paper); box-shadow: 0 20px 50px rgba(0,0,0,.45); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .page > * { position: relative; z-index: 2; }
+    .page .bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .page::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 90% at 50% 0%, transparent 60%, rgba(60,40,10,.14)); }
+
+    /* --- Fonds --- */
+    .bg-rings { background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.045) 0 .35mm, transparent .35mm 2.2mm); }
+    .bg-grain { opacity: .5; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .5 0'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='.35'/></svg>"); }
+    .bg-photo { background-size: cover; background-position: center; filter: blur(14mm) saturate(1.2); transform: scale(1.5); opacity: .55; }
+    .bg-veil { background: linear-gradient(180deg, rgba(247,241,230,.55), rgba(247,241,230,.82)); }
+    body.fond-sobre .bg-photo { display: none; }
+    body.fond-sobre .bg-veil { background: var(--paper); }
+    body.fond-couleur .bg-veil { background: rgba(247,241,230,.35); }
+
+    .cover { background: #15100c; color: #f3ece0; padding: 0; }
+    .cover .mosaic { position: absolute; inset: -4%; display: grid; grid-template-columns: repeat(8, 1fr); transform: rotate(-8deg) scale(1.3); opacity: .6; }
     .cover .mosaic span { aspect-ratio: 1; background-size: cover; background-position: center; }
     .cover::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(90% 70% at 50% 55%, rgba(15,11,8,.2), rgba(15,11,8,.92) 80%); }
-    .cover .in { position: relative; z-index: 2; height: 100%; min-height: 210mm; display: flex; flex-direction: column; justify-content: space-between; padding: 16mm 15mm; }
-    .cover .top { display: flex; justify-content: space-between; font-size: 9pt; letter-spacing: .3em; text-transform: uppercase; color: #f3dba6; }
-    .cover .num { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 150pt; line-height: .8; letter-spacing: -.06em; background: linear-gradient(170deg, #fff6e0 10%, #e3c07f 50%, #9c6c2c 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .cover h1 { font-family: var(--serif); font-weight: 400; font-size: 26pt; margin: 6mm 0 2mm; }
-    .cover p { margin: 0; letter-spacing: .2em; text-transform: uppercase; font-size: 9pt; color: #cfc5b6; }
-    .intro { justify-content: center; text-align: center; }
-    .intro p { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 15pt; line-height: 1.6; }
-    .intro .from { font-family: var(--hand); font-style: normal; font-size: 18pt; color: var(--gold); margin-top: 8mm; }
-    .side h2 { font-family: var(--serif); font-weight: 600; font-size: 22pt; margin: 0; color: var(--gold); }
-    .side h3 { margin: 1mm 0 6mm; font-size: 8.5pt; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .cover .in { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 20mm; }
+    .cover .top { display: flex; justify-content: space-between; font-size: 10pt; letter-spacing: .3em; text-transform: uppercase; color: #f3dba6; }
+    .cover .num { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 230pt; line-height: .8; letter-spacing: -.06em; background: linear-gradient(170deg, #fff6e0 10%, #e3c07f 50%, #9c6c2c 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .cover h1 { font-family: var(--serif); font-weight: 400; font-size: 38pt; margin: 8mm 0 2mm; }
+    .cover p { margin: 0; letter-spacing: .2em; text-transform: uppercase; font-size: 10pt; color: #cfc5b6; }
+
+    .intro { background: radial-gradient(80% 80% at 50% 40%, #3a2a1a, #15100c); color: #f3ece0; justify-content: center; text-align: center; padding: 40mm; }
+    .intro p { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 22pt; line-height: 1.6; margin: 0; }
+    .intro .from { font-family: var(--hand); font-size: 28pt; color: #e3c07f; margin-top: 12mm; }
+
+    .side { color: #f6efe2; }
+    .side.sA { background: linear-gradient(160deg, #6b3d12, #2a1708); }
+    .side.sB { background: linear-gradient(160deg, #123d52, #07161e); }
+    .side.sC { background: linear-gradient(160deg, #5b1a2c, #1f0910); }
+    .side.sD { background: linear-gradient(160deg, #1d4a2c, #08170d); }
+    .side h2 { font-family: var(--serif); font-weight: 600; font-size: 38pt; margin: 0; color: #f3dba6; }
+    .side h3 { margin: 1mm 0 10mm; font-size: 10pt; letter-spacing: .25em; text-transform: uppercase; color: rgba(246,239,226,.65); font-weight: 600; }
     .side ol { list-style: none; margin: 0; padding: 0; }
-    .side li { display: grid; grid-template-columns: 9mm 1fr auto; gap: 3mm; padding: 2.2mm 0; border-bottom: .3mm solid rgba(0,0,0,.08); font-size: 9.5pt; }
-    .side li b { font-weight: 600; } .side li i { font-style: normal; color: var(--muted); }
+    .side li { display: grid; grid-template-columns: 12mm 1fr auto; gap: 4mm; padding: 3.4mm 0; border-bottom: .3mm solid rgba(255,255,255,.14); font-size: 12pt; }
+    .side li b { font-weight: 600; } .side li i { font-style: normal; color: rgba(246,239,226,.6); font-size: 10pt; }
     .side li .y { font-family: var(--serif); font-style: italic; }
-    .mem .head { display: flex; gap: 6mm; align-items: center; }
-    .mem .cov { width: 42mm; height: 42mm; flex: none; border-radius: 1.5mm; background: #ddd center / cover; box-shadow: 0 2mm 5mm rgba(0,0,0,.25); }
-    .mem .n { font-size: 8pt; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
-    .mem .yr { font-family: var(--serif); font-weight: 200; font-size: 40pt; line-height: 1; letter-spacing: -.03em; }
-    .mem .age { font-family: var(--serif); font-style: italic; font-size: 10.5pt; color: var(--muted); }
-    .mem h2 { font-family: var(--serif); font-weight: 500; font-size: 19pt; line-height: 1.1; margin: 8mm 0 1mm; }
-    .mem .art { font-size: 9.5pt; color: var(--muted); margin: 0; }
-    .mem h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 13pt; margin: 7mm 0 2mm; }
-    .mem .txt { font-size: 10.2pt; line-height: 1.65; margin: 0; white-space: pre-line; }
-    .mem .by { font-family: var(--hand); font-size: 17pt; color: var(--gold); text-align: right; margin: 4mm 0 0; }
-    .mem .photos { display: flex; gap: 3mm; margin-top: 5mm; flex-wrap: wrap; }
-    .mem .photos img { width: 30mm; height: 30mm; object-fit: cover; padding: 1.5mm 1.5mm 5mm; background: #fff; box-shadow: 0 1mm 3mm rgba(0,0,0,.2); }
-    .folio { margin-top: auto; padding-top: 6mm; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
-    .end { justify-content: center; align-items: center; text-align: center; }
-    .end img { width: 45mm; height: 45mm; margin: 6mm auto; }
-    .end p { font-family: var(--serif); font-style: italic; font-size: 13pt; }
-    @page { size: A5; margin: 0; }
+
+    .mem .body { display: grid; grid-template-columns: 118mm 1fr; gap: 18mm; flex: 1; min-height: 0; align-items: center; }
+    .mem .cov { width: 118mm; height: 118mm; border-radius: 1.5mm; background: #ddd center / cover; box-shadow: 0 3mm 8mm rgba(0,0,0,.35); }
+    .mem .n { font-size: 9pt; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-top: 9mm; }
+    .mem .yr { font-family: var(--serif); font-weight: 200; font-size: 58pt; line-height: 1; letter-spacing: -.03em; }
+    .mem .age { font-family: var(--serif); font-style: italic; font-size: 12pt; color: #5d5040; }
+    .mem .photos { display: flex; gap: 3mm; margin-top: 6mm; flex-wrap: wrap; }
+    .mem .photos img { width: 38mm; height: 38mm; object-fit: cover; padding: 1.5mm 1.5mm 6mm; background: #fff; box-shadow: 0 1mm 3mm rgba(0,0,0,.25); }
+    .mem h2 { font-family: var(--serif); font-weight: 500; font-size: 36pt; line-height: 1.1; margin: 0 0 3mm; }
+    .mem .art { font-size: 14pt; color: #5d5040; margin: 0; }
+    .mem h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 21pt; margin: 14mm 0 5mm; }
+    .mem .txt { font-size: 15pt; line-height: 1.7; margin: 0; white-space: pre-line; }
+    .folio { margin-top: auto; padding-top: 6mm; display: flex; justify-content: space-between; font-size: 8pt; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
+    .side .folio, .intro .folio { color: rgba(246,239,226,.5); }
+
+    .end { background: radial-gradient(80% 80% at 50% 45%, #2e2218, #100c09); color: #f3ece0; justify-content: center; align-items: center; text-align: center; }
+    .end img { width: 70mm; height: 70mm; margin: 8mm auto; background: #fff; padding: 4mm; border-radius: 3mm; }
+    .end p { font-family: var(--serif); font-style: italic; font-size: 18pt; margin: 0; }
+
+    @page { size: 315mm 315mm; margin: 0; }
     @media print {
       body { background: none; }
       .bar { display: none; }
       .pages { display: block; padding: 0; }
-      .page { width: 148mm; height: 210mm; min-height: 0; box-shadow: none; page-break-after: always; break-after: page; }
+      .page { zoom: 1; box-shadow: none; page-break-after: always; break-after: page; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
   <div class="bar">
-    <span>Le livret · format A5</span>
+    <span>Le livret · format pochette 33 tours (315 × 315 mm)</span>
+    <label>Fond des souvenirs
+      <select id="fond">
+        <option value="pochette">Pochette de l'album floutée</option>
+        <option value="couleur">Couleurs de la pochette (plus vives)</option>
+        <option value="sobre">Papier crème uni</option>
+      </select>
+    </label>
     <button onclick="print()">Imprimer / PDF</button>
     <a class="ghost" href="index.html?skip">Retour à la platine</a>
   </div>
@@ -80,30 +112,36 @@
     const sideTitle = (s) => (C.sides[s] && C.sides[s].title) || '';
     const covers = T.map((t) => t.coverSrc).filter(Boolean);
     let html = '';
-    html += `<section class="page cover"><div class="mosaic">${Array.from({ length: 56 }, (_, i) => `<span style="background-image:url('${esc(covers[(i * 7) % covers.length])}')"></span>`).join('')}</div>
+    const sideCls = (n) => 'sABCD'[1 + (n % 4)];
+    const ringsBg = '<div class="bg bg-rings"></div><div class="bg bg-grain"></div>';
+    html += `<section class="page cover"><div class="mosaic">${Array.from({ length: 64 }, (_, i) => `<span style="background-image:url('${esc(covers[(i * 7) % covers.length])}')"></span>`).join('')}</div>
       <div class="in"><div class="top"><span>${esc(C.person)}</span><span>${esc(C.birthYear)} — ${lastYear}</span></div>
       <div><div class="num">${T.length}</div><h1>${esc(C.title)}</h1><p>${esc(C.subtitle)}</p></div></div></section>`;
-    html += `<section class="page intro"><p>${esc(C.dedication)}</p><div class="from">${esc(C.giftMessage)}</div></section>`;
+    html += `<section class="page intro">${ringsBg}<p>${esc(C.dedication)}</p><div class="from">${esc(C.giftMessage)}</div></section>`;
     const nSides = Math.ceil(T.length / C.tracksPerSide);
     for (let s = 0; s < nSides; s++) {
       const items = T.slice(s * C.tracksPerSide, (s + 1) * C.tracksPerSide);
-      html += `<section class="page side"><h2>${esc(sideName(s))}</h2><h3>${esc(sideTitle(s))}</h3><ol>${items.map((t) =>
+      html += `<section class="page side s${sideCls(s)}">${ringsBg}<h2>${esc(sideName(s))}</h2><h3>${esc(sideTitle(s))}</h3><ol>${items.map((t) =>
         `<li><span>${String(t.n).padStart(2, '0')}</span><span><b>${esc(t.title)}</b><br><i>${esc(t.artist)}</i></span><span class="y">${esc(t.memoryYear || '')}</span></li>`).join('')}</ol>
         <div class="folio"><span>${esc(C.title)}</span><span>${esc(sideName(s))}</span></div></section>`;
     }
     T.forEach((t) => {
       const age = t.memoryYear && C.birthYear ? `${esc(C.person)} a ${t.memoryYear - C.birthYear} ans` : '';
-      html += `<section class="page mem">
-        <div class="head"><div class="cov" style="background-image:url('${esc(t.coverSrc)}')"></div>
-          <div><div class="n">${esc(sideName(t.sideIndex))} · ${String(t.n).padStart(2, '0')}</div><div class="yr">${esc(t.memoryYear || '')}</div><div class="age">${[age, esc(t.place)].filter(Boolean).join(' · ')}</div></div></div>
-        <h2>${esc(t.title)}</h2><p class="art">${esc(t.artist)}${t.album ? ' — ' + esc(t.album) : ''}${t.year ? ', ' + esc(t.year) : ''}</p>
-        ${t.headline ? `<h3>${esc(t.headline)}</h3>` : ''}
-        <p class="txt">${esc(t.text)}</p>
-        ${t.photos.length ? `<div class="photos">${t.photos.slice(0, 4).map((p) => `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}
+      html += `<section class="page mem"><div class="bg bg-photo" style="background-image:url('${esc(t.coverSrc)}')"></div><div class="bg bg-veil"></div><div class="bg bg-grain"></div>
+        <div class="body"><div><div class="cov" style="background-image:url('${esc(t.coverSrc)}')"></div>
+          <div class="n">${esc(sideName(t.sideIndex))} · ${String(t.n).padStart(2, '0')}</div><div class="yr">${esc(t.memoryYear || '')}</div><div class="age">${[age, esc(t.place)].filter(Boolean).join(' · ')}</div>
+          ${t.photos.length ? `<div class="photos">${t.photos.slice(0, 2).map((p) => `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}</div>
+          <div><h2>${esc(t.title)}</h2><p class="art">${esc(t.artist)}${t.album ? ' — ' + esc(t.album) : ''}${t.year ? ', ' + esc(t.year) : ''}</p>
+          ${t.headline ? `<h3>${esc(t.headline)}</h3>` : ''}<p class="txt">${esc(t.text)}</p></div></div>
         <div class="folio"><span>${esc(C.title)}</span><span>${String(t.n).padStart(2, '0')} / ${T.length}</span></div></section>`;
     });
-    html += `<section class="page end"><p>Écoute la compilation sur la platine :</p><img src="assets/qr-code.svg" alt="QR code du site" onerror="this.remove()"><p style="font-size:10pt;font-style:normal;color:#8a7b68">${esc(location.href.replace(/livret\.html.*$/, '').replace(/^file:.*/, ''))}</p></section>`;
+    html += `<section class="page end">${ringsBg}<p>Écoute la compilation sur la platine :</p><img src="assets/qr-code.svg" alt="QR code du site" onerror="this.remove()"><p style="font-size:12pt;font-style:normal;opacity:.6">${esc(location.href.replace(/livret\.html.*$/, '').replace(/^file:.*/, ''))}</p></section>`;
     document.getElementById('pages').innerHTML = html;
+    const fit = () => document.documentElement.style.setProperty('--z', Math.min(1, (innerWidth - 24) / (315 / 25.4 * 96)));
+    fit(); addEventListener('resize', fit);
+    const sel = document.getElementById('fond');
+    sel.addEventListener('change', () => { document.body.className = 'fond-' + sel.value; });
+    document.body.className = 'fond-pochette';
   })();
   </script>
 </body>
