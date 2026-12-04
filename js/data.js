@@ -236,7 +236,7 @@ window.RV40_DATA = {
       "place": "Barcelone",
       "headline": "Le premier concert",
       "text": "En septembre 2002, Peter Gabriel donne un concert à Barcelone, et Romain fête ses 16 ans. Papa saute sur l'occasion pour l'emmener à son premier concert avec un copain. Un souvenir mémorable, surtout le démarrage du concert par \"Darkness\" qui secoue le public.",
-      "youtube": "https://music.youtube.com/watch?v=ZDNr0NPFQWw",
+      "youtube": "https://music.youtube.com/watch?v=r1JPO91IpV4",
       "cover": "assets/covers/14.jpg",
       "photos": []
     },
