@@ -209,7 +209,7 @@ window.RV40_DATA = {
       "memoryYear": 2001,
       "place": "Barcelone",
       "headline": "Napster & compilations",
-      "text": "A la croisée d'une passion pour l'informatique grandissante et de la musique, Romain se fait une discographie de compilations éclectique grâce à Napster, ou Emule.",
+      "text": "A la croisée d'une passion pour l'informatique grandissante et de la musique, Romain se fait une discographie de compilations éclectiques grâce à Napster, ou Emule.",
       "youtube": "https://music.youtube.com/watch?v=WKdAt8uwSg0",
       "cover": "assets/covers/12.jpg",
       "photos": []
