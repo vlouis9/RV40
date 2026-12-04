@@ -22,6 +22,7 @@
  *   start / end                 → (optionnel) début / fin en secondes
  *   cover                       → pochette (fond d'écran et étiquette du vinyle)
  *   photos                      → (optionnel) liste de photos, ex. ["assets/photos/boum.jpg"]
+ *   download                    → (optionnel) true : bouton « Télécharger la chanson »
  * ===================================================================
  */
 window.RV40_DATA = {
@@ -308,7 +309,7 @@ window.RV40_DATA = {
       "text": "En juillet 2003, Romain entame un grand voyage : 3 semaines de Summer Camp aux Etats-Unis avec des jeunes americains en totale immersion, à faire de la rando, du cheval, du rafting et autres baignades à travers l'Arizona, le Colorado, le New Mexico et l'Utah. Bercés par les récits et les photos de son voyage, ses frère et soeurs suivront sa trace quelques années plus tard pour vivre leur propre aventure nord-américaine.",
       "author": "",
       "youtube": "",
-      "cover": "",
+      "cover": "assets/covers/18.jpg",
       "photos": [],
       "todo": "Aucune chanson choisie pour ce souvenir."
     },
@@ -616,12 +617,14 @@ window.RV40_DATA = {
       "memoryYear": 2026,
       "place": "",
       "headline": "Surprise !",
-      "text": "Une chanson unique, composée pour toi à l'occasion de tes 40 ans. (Morceau à ajouter : déposez le fichier audio ou le lien YouTube via l'éditeur.)",
+      "text": "Une chanson unique, composée pour toi à l'occasion de tes 40 ans. Elle est à toi : tu peux la télécharger juste en dessous.",
       "author": "Louis",
       "youtube": "",
-      "cover": "",
+      "cover": "assets/covers/40.jpg",
       "photos": [],
-      "todo": "Le morceau généré par IA reste à ajouter."
+      "todo": "Déposer le fichier de la chanson IA : music/40-chanson-ia.mp3 (ou via l'éditeur, bouton « Choisir un fichier audio… »). Donner un vrai titre au morceau.",
+      "audio": "music/40-chanson-ia.mp3",
+      "download": true
     }
   ]
 };

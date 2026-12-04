@@ -89,6 +89,10 @@ dialog li { margin-bottom: 10px; }
 #yt-hidden { position: fixed; left: -9999px; top: 0; width: 320px; height: 180px; }
 
 @media (max-width: 860px) {
+  .top { position: static; }
+  .actions { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; }
+  #panel { padding: 20px 16px 60px; }
+  .p-head h1 { font-size: 22px; }
   .layout { grid-template-columns: 1fr; height: auto; }
   .side { max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); }
   .f, .f.s4, .f.s3, .f.s8 { grid-column: span 12; }

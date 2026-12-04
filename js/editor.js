@@ -32,6 +32,7 @@
  *   start / end                 → (optionnel) début / fin en secondes
  *   cover                       → pochette (fond d'écran et étiquette du vinyle)
  *   photos                      → (optionnel) liste de photos, ex. ["assets/photos/boum.jpg"]
+ *   download                    → (optionnel) true : bouton « Télécharger la chanson »
  * ===================================================================
  */
 `;
@@ -198,8 +199,21 @@
           ${t.photos.map((p, k) => `<div class="ph" style="background-image:url('${esc(p)}')"><button data-ph="${k}" title="Retirer">×</button></div>`).join('')}
           <button class="ph-add" data-act="photo">+ Ajouter des photos</button>
         </div>
-        <div class="sec">Avancé</div>
-        ${field('Fichier audio local (facultatif)', 'audio', t.audio || '', { cls: 's12', ph: 'music/01.mp3', hint: 'Chemin d’un MP3 dans le dossier du site. Prioritaire sur YouTube : utile pour la chanson générée par IA, ou pour écouter sans internet.' })}
+        <div class="sec">Fichier audio (facultatif)</div>
+        <div class="media">
+          <div class="col" style="flex:1;min-width:260px">
+            <small class="muted">Un fichier audio est prioritaire sur YouTube : idéal pour la chanson générée par IA, ou pour écouter sans internet.</small>
+            ${t.audio && t.audio.startsWith('data:')
+              ? `<div class="note" style="grid-column:auto"><span>🎵 Fichier importé (${(t.audio.length * 0.75 / 1048576).toFixed(1)} Mo) — il sera ajouté au dossier « music » à l’export.</span></div>`
+              : field('Chemin du fichier', 'audio', t.audio || '', { cls: 's12', ph: 'music/01.mp3', hint: 'Ex. <code>music/40-chanson-ia.mp3</code> si le fichier est déjà dans le dossier du site.' })}
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" data-act="audio">Choisir un fichier audio…</button>
+              ${t.audio ? '<button class="btn" data-act="audio-test">▶ Écouter</button><button class="btn danger" data-act="audio-del">Retirer le fichier</button>' : ''}
+            </div>
+            <label style="display:flex;gap:10px;align-items:center;margin-top:6px"><input type="checkbox" data-act="dl" ${t.download ? 'checked' : ''}> Proposer un bouton « Télécharger la chanson » sur le site</label>
+            <audio id="audio-test" controls hidden style="width:100%;margin-top:6px"></audio>
+          </div>
+        </div>
       </div>`;
 
     $$('#form [data-k]').forEach((inp) => inp.addEventListener('input', () => {
@@ -233,6 +247,17 @@
       if (act === 'cover') { const [f] = await pickFiles(false); if (f) { t.cover = await resize(f, 1000); touch(); renderTrack(i); renderList(); } }
       if (act === 'cover-yt') { t.cover = `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`; touch(); renderTrack(i); renderList(); }
       if (act === 'cover-del') { t.cover = ''; touch(); renderTrack(i); renderList(); }
+      if (act === 'audio') {
+        const [f] = await pickFiles(false, 'audio/*');
+        if (f) {
+          if (f.size > 40 * 1048576) return toast('Fichier trop lourd (40 Mo maximum)');
+          t.audio = await fileToDataURL(f); t.download = true; touch(); renderTrack(i);
+          toast('Fichier audio importé ✓');
+        }
+      }
+      if (act === 'audio-test') { const au = $('#audio-test'); au.src = t.audio; au.hidden = false; au.play().catch(() => {}); }
+      if (act === 'audio-del') { delete t.audio; touch(); renderTrack(i); }
+      if (act === 'dl') { if (a.checked) t.download = true; else delete t.download; touch(); }
       if (act === 'photo') { const fs = await pickFiles(true); for (const f of fs) t.photos.push(await resize(f, 1600)); if (fs.length) { touch(); renderTrack(i); } }
     });
   }
@@ -306,9 +331,12 @@
   }
 
   /* ---------------- images ---------------- */
-  function pickFiles(multiple) {
+  function fileToDataURL(f) {
+    return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(f); });
+  }
+  function pickFiles(multiple, accept = 'image/*') {
     return new Promise((resolve) => {
-      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = multiple;
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept; inp.multiple = multiple;
       inp.onchange = () => resolve(Array.from(inp.files || []));
       inp.click();
     });
@@ -348,6 +376,12 @@
         const path = `assets/photos/${n}-${slug(t.title)}-${k + 1}-${hash(p)}.jpg`;
         files.push({ path, data: p }); return path;
       });
+      if (t.audio && t.audio.startsWith('data:')) {
+        const mime = (t.audio.match(/^data:([^;,]+)/) || [])[1] || 'audio/mpeg';
+        const ext = { 'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/flac': 'flac', 'audio/webm': 'webm' }[mime] || 'mp3';
+        const path = `music/${n}-${slug(t.title)}.${ext}`;
+        files.push({ path, data: t.audio }); t.audio = path;
+      }
       Object.keys(t).forEach((k) => { if (t[k] === '' && ['start', 'end', 'audio'].includes(k)) delete t[k]; });
     });
     const js = `${HEADER}window.RV40_DATA = ${JSON.stringify({ config: out.config, tracks: out.tracks }, null, 2)};\n`;
@@ -360,7 +394,7 @@
     const zip = new JSZip();
     zip.file('js/data.js', js);
     files.forEach((f) => zip.file(f.path, b64(f.data), { base64: true }));
-    zip.file('LISEZ-MOI.txt', 'Glissez les dossiers « js » et « assets » dans GitHub (Add file → Upload files), puis « Commit changes ».\nSur une copie locale : copiez-les dans le dossier du site en remplaçant les fichiers existants.\n');
+    zip.file('LISEZ-MOI.txt', 'Glissez les dossiers « js », « assets » et « music » (s’ils sont présents) dans GitHub (Add file → Upload files), puis « Commit changes ».\nSur une copie locale : copiez-les dans le dossier du site en remplaçant les fichiers existants.\n');
     const blob = await zip.generateAsync({ type: 'blob' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rv40-modifications-${new Date().toISOString().slice(0, 10)}.zip`; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);

@@ -61,6 +61,13 @@
       if (this.mode !== 'yt') return;
       // -1 non démarré, 0 terminé, 1 lecture, 2 pause, 3 chargement, 5 prêt
       if (s === 0) { this.o.onEnded(); return; }
+      if (s === 1 && this.priming) {
+        // déverrouillage mobile terminé : on remet au début, en pause, avec le bon volume
+        this.priming = false;
+        if (!this.wantPlay) { this.yt.pauseVideo(); this.yt.seekTo((this.track && this.track.start) || 0, true); }
+        this._applyVolume();
+        if (!this.wantPlay) return;
+      }
       if (s === 1) { this.o.onState('playing'); if (!this.wantPlay) this.yt.pauseVideo(); return; }
       if (s === 2) { this.o.onState('paused'); return; }
       if (s === 3) { this.o.onState('buffering'); return; }
@@ -80,7 +87,7 @@
         if (this.mode !== 'audio') return;
         // fichier local absent → on tente YouTube
         if (this.track && this.track.videoId && !this.ytFailed) { this._loadYouTube(this.track, this.wantPlay); }
-        else this._fail('audio', a.error && a.error.code);
+        else { this.o.onError({ kind: 'missing', track: this.track }); this._loadSilent(this.track, this.wantPlay); }
       });
     }
 
@@ -92,7 +99,8 @@
     }
 
     /* ---------- API publique ---------- */
-    load(track, autoplay) {
+    load(track, autoplay, priming = false) {
+      this.priming = priming;
       this.track = track;
       this.wantPlay = !!autoplay;
       this._stopAll();
@@ -107,19 +115,45 @@
     _loadAudio(track, src, autoplay) {
       this._setMode('audio');
       this.audio.src = src;
-      this.audio.currentTime = track.start || 0;
+      try { this.audio.currentTime = track.start || 0; } catch (e) { /* pas encore chargé */ }
       this._applyVolume();
       if (autoplay) this.audio.play().catch(() => this.o.onState('blocked'));
+      else if (this.priming) {
+        // mobile : un play() pendant le toucher « déverrouille » le son pour la suite
+        this.priming = false;
+        const v = this.audio.volume; this.audio.volume = 0;
+        this.audio.play().then(() => { if (!this.wantPlay) { this.audio.pause(); this.audio.currentTime = track.start || 0; } this.audio.volume = v; }).catch(() => { this.audio.volume = v; });
+      }
     }
 
-    async _loadYouTube(track, autoplay) {
+    _loadYouTube(track) {
       this._setMode('yt');
-      const ok = await this.initYouTube();
-      if (this.track !== track) return;
-      if (!ok) { this.o.onError({ kind: 'offline', track }); return this._loadSilent(track, this.wantPlay); }
+      if (this.ytReady) return this._ytLoad(track);
+      this.priming = false;
+      this.initYouTube().then((ok) => {
+        if (this.track !== track) return;
+        if (!ok) { this.o.onError({ kind: 'offline', track }); return this._loadSilent(track, this.wantPlay); }
+        this._ytLoad(track);
+      });
+    }
+
+    _ytLoad(track) {
       const args = { videoId: track.videoId, startSeconds: track.start || 0 };
       if (track.end) args.endSeconds = track.end;
-      if (this.wantPlay) this.yt.loadVideoById(args); else this.yt.cueVideoById(args);
+      if (this.wantPlay || this.priming) {
+        if (this.priming) this.yt.setVolume(0);
+        this.yt.loadVideoById(args);
+      } else this.yt.cueVideoById(args);
+    }
+
+    /**
+     * À appeler pendant un toucher / clic : charge le titre ET déverrouille la lecture sur mobile
+     * (iPhone, Android), qui refusent de lancer le son sans geste de l'utilisateur.
+     * La musique reste ensuite en pause jusqu'à play().
+     */
+    prime(track) {
+      this.load(track, false, true);
+      if (this.mode === 'silent') this.priming = false;
     }
 
     _loadSilent(track, autoplay) {

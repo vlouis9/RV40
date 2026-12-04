@@ -255,8 +255,25 @@
     $('.st-headline').textContent = t.headline || '';
     $('.st-text').textContent = t.text || '';
     $('.st-author').textContent = t.author ? `— ${t.author}` : '';
+    renderDownload(t);
     $('.st-photos').innerHTML = t.photos.map((p, i) => `<button class="polaroid" style="--r:${[-3, 2.5, -1.5, 3][i % 4]}deg" data-src="${esc(p)}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join('');
     $('.story-inner').scrollTop = 0;
+  }
+
+  /** Bouton « Télécharger la chanson » (ex. la chanson composée par IA) */
+  const dlChecked = {};
+  function renderDownload(t) {
+    const a = $('.st-download');
+    const src = t.download ? engine.audioSrcFor(t) : '';
+    a.hidden = true;
+    if (!src) return;
+    const ext = src.startsWith('data:') ? ((src.match(/^data:audio\/(\w+)/) || [])[1] || 'mp3').replace('mpeg', 'mp3') : (src.split('?')[0].split('.').pop() || 'mp3');
+    a.href = src;
+    a.download = `${C.person} ${C.title} - ${String(t.n).padStart(2, '0')} - ${t.title}.${ext}`.replace(/[\\/:*?"<>|]/g, '');
+    const show = (ok) => { dlChecked[src] = ok; if (T[S.idx] === t) a.hidden = !ok; };
+    if (src in dlChecked) return show(dlChecked[src]);
+    if (src.startsWith('data:') || !location.protocol.startsWith('http')) return show(true);
+    fetch(src, { method: 'HEAD' }).then((r) => show(r.ok)).catch(() => show(false));
   }
 
   function renderNowPlaying(t) {
@@ -348,10 +365,19 @@
     await sleep(500);
     if (token !== S.token || !S.wantPlay) return;
     engine.play();
+    // si le navigateur bloque le son (mobile), on demande un toucher sur ▶
+    setTimeout(() => {
+      if (token === S.token && S.wantPlay && !S.playing && engine.mode !== 'silent') {
+        S.blocked = true;
+        toast('Touche ▶ pour lancer la musique', 4000);
+        el.play.classList.add('nudge');
+      }
+    }, 4500);
   }
 
   function setPlaying(p) {
     S.playing = p;
+    if (p) { S.blocked = false; el.play.classList.remove('nudge'); }
     el.body.classList.toggle('playing', p);
     el.play.setAttribute('aria-label', p ? 'Pause' : 'Lecture');
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = p ? 'playing' : 'paused';
@@ -360,15 +386,19 @@
 
   function togglePlay() {
     if (S.phase !== 'play') return;
-    if (S.wantPlay) {
+    if (S.wantPlay && (S.playing || !S.blocked)) {
       S.wantPlay = false; engine.pause();
       FX.lift(); setArm(S.armAngle, { lifted: true });
     } else {
-      S.wantPlay = true;
-      const token = ++S.token;
-      if (S.armAngle < ARM.start - 1) return dropNeedle(token);
-      setArm(S.armAngle, { lifted: false }); FX.needleDrop();
-      setTimeout(() => token === S.token && S.wantPlay && engine.play(), 350);
+      // lancement immédiat, pendant le geste : indispensable sur mobile
+      S.wantPlay = true; S.blocked = false;
+      ++S.token;
+      engine.play();
+      FX.needleDrop();
+      if (S.armAngle < ARM.start - 1) {
+        setArm(ARM.start, { lifted: true });
+        setTimeout(() => setArm(ARM.start, { lifted: false }), reduced ? 100 : 1000);
+      } else setArm(S.armAngle, { lifted: false });
     }
   }
 
@@ -400,6 +430,10 @@
   let errTimer = null;
   function onEngineError(e) {
     clearTimeout(errTimer);
+    if (e.kind === 'missing') {
+      toast('Ce morceau n’a pas encore été ajouté au site : voici le souvenir en attendant.', 5000);
+      return;
+    }
     if (e.kind === 'offline') {
       toast('YouTube est injoignable (pas de connexion ?). Les souvenirs restent lisibles ; la musique reprendra avec internet.', 7000);
       return;
@@ -736,10 +770,9 @@
   async function startRecord() {
     if (starting || S.phase !== 'intro') return; starting = true;
     FX.unlock();
-    engine.initYouTube();
     const t = T[S.idx];
     S.wantPlay = true;
-    engine.load(t, false);               // préchargement
+    engine.prime(t);                     // préchargement + déverrouillage du son sur mobile
 
     heroCta.classList.remove('show');
     hero.classList.remove('peek'); hero.classList.add('out');
@@ -823,6 +856,7 @@
   }
 
   /* ---- démarrage ---- */
+  engine.initYouTube();                  // prêt avant le premier toucher (indispensable sur iPhone)
   const params = new URLSearchParams(location.search);
   const skipGift = params.has('skip') || (prefs.opened && !params.has('gift'));
   if (params.has('track')) S.idx = clamp((parseInt(params.get('track'), 10) || 1) - 1, 0, T.length - 1);

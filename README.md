@@ -69,6 +69,20 @@ On peut aussi modifier `js/data.js` directement sur GitHub (icône crayon). Le f
 
 ---
 
+## La chanson générée par IA (titre 40)
+
+Ce titre est lu depuis un fichier audio du site, pas depuis YouTube. Un bouton **« Télécharger la chanson »** permet à Romain de la garder.
+- **Méthode simple** : dans l'éditeur, titre 40 → **Choisir un fichier audio…** → exporter → déposer les dossiers sur GitHub.
+- **Directement** : déposer le fichier dans le dossier `music/` sous le nom `40-chanson-ia.mp3`.
+- Tant que le fichier n'est pas là, le souvenir s'affiche quand même et le bouton de téléchargement reste caché.
+- La même option (fichier audio + bouton de téléchargement) existe pour n'importe quel titre.
+
+## Sur téléphone
+
+Le site s'adapte au téléphone, en portrait comme à l'horizontale, et à la tablette. On peut l'ajouter à l'écran d'accueil (Safari : Partager → Sur l'écran d'accueil) : il s'ouvre alors en plein écran avec son icône.
+Sur iPhone, le son n'est autorisé qu'après un toucher : le premier toucher sur « Sortir le vinyle » suffit. Si la musique ne démarre pas, le bouton ▶ clignote : un toucher la lance.
+Limite propre à YouTube : sur téléphone, la musique s'arrête quand l'écran se verrouille ou que le navigateur passe en arrière-plan.
+
 ## À compléter dans le contenu
 
 Ces points sont signalés par « ● à compléter » dans l'éditeur :
@@ -79,7 +93,7 @@ Ces points sont signalés par « ● à compléter » dans l'éditeur :
 | 18 | Summer Camp 2003 (USA) | aucune chanson choisie |
 | 28 | Black Eyed Peas | morceau proposé : *I Gotta Feeling* (album *The E.N.D.*). Le **texte du souvenir** manque |
 | 33 | Flume | morceau proposé : *Never Be Like You*, à confirmer |
-| 40 | Gemini (chanson IA) | le morceau reste à ajouter (lien YouTube ou fichier MP3 dans `music/`) |
+| 40 | Chanson générée par IA | déposer le fichier **`music/40-chanson-ia.mp3`** (ou l'importer dans l'éditeur) et lui donner un vrai titre |
 
 Les **titres courts des souvenirs** (« La boum du 21 rue du Limousin », « 111 à 0 »…) et les **lieux** ont été déduits des textes. Ils sont modifiables dans l'éditeur.
 
