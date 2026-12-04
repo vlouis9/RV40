@@ -31,18 +31,18 @@ window.RV40_DATA = {
     "birthday": "18 septembre",
     "title": "RV40",
     "subtitle": "40 ans · 40 chansons · une histoire",
-    "giftLabel": "Joyeux anniversaire Romain",
-    "giftMessage": "De la part de Papa, Maman, Julia, Louis, Inès, Yuting, Yoyo & Feifei",
-    "dedication": "Quarante chansons pour quarante années. Chacune nous rappelle un moment passé avec toi. Pose le diamant, monte le son, et laisse-toi raconter ton histoire.",
+    "giftLabel": "Joyeux anniversaire Romain !",
+    "giftMessage": "De la part de toute ta famille",
+    "dedication": "Quarante chansons pour quarante années. Chacune nous rappelle un moment passé avec toi. Pose le diamant, monte le son, et écoute ton histoire à travers nos yeux et nos oreilles.",
     "youtubePlaylist": "",
     "sides": [
       {
         "name": "Face A",
-        "title": "Toulouse & Lampertheim"
+        "title": "La jeunesse et la découverte"
       },
       {
         "name": "Face B",
-        "title": "Barcelone, Nice & la route"
+        "title": "L’adolescence et l’exploration"
       },
       {
         "name": "Face C",
@@ -85,7 +85,7 @@ window.RV40_DATA = {
       "photos": []
     },
     {
-      "title": "Band Land",
+      "title": "First steps",
       "artist": "Rayman (bande originale)",
       "album": "Rayman",
       "year": 1995,
@@ -93,10 +93,9 @@ window.RV40_DATA = {
       "place": "Lampertheim",
       "headline": "Le poing volant",
       "text": "Avec l'essor de l'ordinateur et de la GameBoy, Romain découvre les jeux vidéos. Malgré elle, la famille Vermeulen baigne dans la musique de Rayman et les impacts puissants sur le clavier pour lancer le poing volant au bon moment.",
-      "youtube": "https://music.youtube.com/watch?v=l-h4-D9zko8",
-      "cover": "assets/covers/03.jpg",
-      "photos": [],
-      "todo": "Morceau de Rayman proposé (Band Land) : à confirmer."
+      "youtube": "https://music.youtube.com/watch?v=4KnkO1vB2jM&si=GMg6aSuinbxJZ_4N&drli=1",
+      "cover": "https://i.ytimg.com/vi/4KnkO1vB2jM/hqdefault.jpg",
+      "photos": []
     },
     {
       "title": "Petit frère",
@@ -147,7 +146,7 @@ window.RV40_DATA = {
       "headline": "111 à 0",
       "text": "Après une magnifique victoire 3-0 de l'équipe de France le 12 juillet 1998, Romain et Louis rejouent les plus beaux matchs de la Coupe du Monde sur Coupe du Monde 98. Avec Footix courant dans les rues de France, on se souvient surtout de cette partie de 90 minutes avec le jus d'orange et les biscuits qui finira sur un beau 111 à 0.",
       "youtube": "https://music.youtube.com/watch?v=2H5uWRjFsGc",
-      "cover": "assets/covers/07.jpg",
+      "cover": "assets/covers/07-tubthumping-ryabfb.jpg",
       "photos": []
     },
     {
@@ -281,18 +280,17 @@ window.RV40_DATA = {
       "photos": []
     },
     {
-      "title": "Chanson à choisir",
-      "artist": "—",
-      "album": "",
-      "year": null,
+      "title": "Tarkus",
+      "artist": "Emerson, Lake & Palmer",
+      "album": "Tarkus",
+      "year": 1971,
       "memoryYear": 2003,
       "place": "États-Unis",
       "headline": "Summer Camp 2003",
       "text": "En juillet 2003, Romain entame un grand voyage : 3 semaines de Summer Camp aux Etats-Unis avec des jeunes americains en totale immersion, à faire de la rando, du cheval, du rafting et autres baignades à travers l'Arizona, le Colorado, le New Mexico et l'Utah. Bercés par les récits et les photos de son voyage, ses frère et soeurs suivront sa trace quelques années plus tard pour vivre leur propre aventure nord-américaine.",
-      "youtube": "",
-      "cover": "assets/covers/18.jpg",
-      "photos": [],
-      "todo": "Aucune chanson choisie pour ce souvenir."
+      "youtube": "https://music.youtube.com/watch?v=QQ1Zo6faTQY&si=fcSxcOdQlEKTuIj6&drli=1",
+      "cover": "https://i.ytimg.com/vi/QQ1Zo6faTQY/hqdefault.jpg",
+      "photos": []
     },
     {
       "title": "Seventeen Years",
@@ -418,12 +416,11 @@ window.RV40_DATA = {
       "year": 2009,
       "memoryYear": 2010,
       "place": "",
-      "headline": "Souvenir à écrire",
-      "text": "(Souvenir à écrire par la famille.)",
+      "headline": "Le sens profond des paroles",
+      "text": "2010 c’est les Black Eyed Peas. Les fêtes en famille à cette époque sont toujours l’occasion d’écouter les tubes du groupe, que même Papa finit par chanter. Romain se délecte de la profondeur des paroles et de la maîtrise technique qui émane de ces morceaux.",
       "youtube": "https://music.youtube.com/watch?v=uSD4vsh1zDA",
       "cover": "assets/covers/28.jpg",
-      "photos": [],
-      "todo": "Le texte du souvenir est vide."
+      "photos": []
     },
     {
       "title": "Outro",
@@ -478,20 +475,6 @@ window.RV40_DATA = {
       "photos": []
     },
     {
-      "title": "Never Be Like You",
-      "artist": "Flume feat. Kai",
-      "album": "Skin",
-      "year": 2016,
-      "memoryYear": 2015,
-      "place": "Chine · Singapour",
-      "headline": "Le rêve au clavier",
-      "text": "Depuis la Chine ou Singapour, les récits rapportés de Romain font état de son goût pour le code et son rêve de monter sa propre boite IT. Depuis la France ou la Suisse, on s'imagine un Romain poursuivre son rêve au clavier de son ordinateur sur des sons enjaillés comme ceux de Flume, un incontournable des playlists pour se motiver.",
-      "youtube": "https://music.youtube.com/watch?v=Ly7uj0JwgKg",
-      "cover": "assets/covers/33.jpg",
-      "photos": [],
-      "todo": "Morceau de Flume proposé (Never Be Like You) : à confirmer."
-    },
-    {
       "title": "This Girl",
       "artist": "Kungs vs Cookin' on 3 Burners",
       "album": "Layers",
@@ -500,8 +483,21 @@ window.RV40_DATA = {
       "place": "Seillans",
       "headline": "Ça va être massif !",
       "text": "Le DJ du mariage de Julia et Nathan l'avait assuré: ça va être massif! Souvenir d'un été 2016 bien rempli à Seillans",
-      "youtube": "https://music.youtube.com/watch?v=2Y6Nne8RvaA",
-      "cover": "assets/covers/34.jpg",
+      "youtube": "https://music.youtube.com/watch?v=kNtk-CnpL-Y&si=hGM4usv1N-6MDirY&drli=1",
+      "cover": "https://i.ytimg.com/vi/kNtk-CnpL-Y/hqdefault.jpg",
+      "photos": []
+    },
+    {
+      "title": "Highest Building",
+      "artist": "Flume",
+      "album": "Palaces",
+      "year": 2022,
+      "memoryYear": 2022,
+      "place": "Toulouse - Singapour",
+      "headline": "Le rêve au clavier ",
+      "text": "Depuis la Chine ou Singapour, les récits rapportés de Romain font état de son goût pour le code et son rêve de monter sa propre boite IT. Depuis la France ou la Suisse, on s'imagine un Romain poursuivre son rêve au clavier de son ordinateur sur des sons enjaillés comme ceux de Flume, un incontournable des playlists pour se motiver.",
+      "youtube": "https://music.youtube.com/watch?v=drwD1qFZDrU&si=OnlTZiwk8dEWssq7&drli=1",
+      "cover": "https://i.ytimg.com/vi/drwD1qFZDrU/hqdefault.jpg",
       "photos": []
     },
     {
@@ -571,15 +567,15 @@ window.RV40_DATA = {
     },
     {
       "title": "La chanson de tes 40 ans",
-      "artist": "Chanson générée par IA",
-      "album": "",
+      "artist": "Gemini",
+      "album": "Compilation RV40",
       "year": 2026,
       "memoryYear": 2026,
-      "place": "",
-      "headline": "Surprise !",
-      "text": "Une chanson unique, composée pour toi à l'occasion de tes 40 ans. Elle est à toi : tu peux la télécharger juste en dessous.",
+      "place": "Singapour",
+      "headline": "New Generation",
+      "text": "Parce qu’on ne pouvait pas concluure cette compilation sans suivre la trend du moment, cette musique a été conçue par un petit artiste local pour célébrer 40 ans de souvenirs et de styles musicaux. Joyeux anniversaire Romain !",
       "youtube": "",
-      "cover": "assets/covers/40.jpg",
+      "cover": "assets/covers/40-la-chanson-de-tes-40-ans-aiway0.jpg",
       "photos": [],
       "todo": "Déposer le fichier de la chanson IA : music/40-chanson-ia.mp3 (ou via l'éditeur, bouton « Choisir un fichier audio… »). Donner un vrai titre au morceau.",
       "audio": "music/40-chanson-ia.mp3",
