@@ -52,7 +52,7 @@ Ouvrir le site, puis **menu ··· → Éditer les textes et images**, ou aller 
 
 - Tout se modifie dans des formulaires : textes, titres, liens YouTube, pochettes, photos, ordre des chansons (par glisser-déposer), titres des faces, dédicace…
 - Les modifications sont gardées automatiquement dans le navigateur. Le bouton **Aperçu** montre le site avec ces modifications.
-- Pour publier : bouton **Exporter les modifications (.zip)**. Ensuite, sur GitHub : **Add file → Upload files**, glisser les dossiers `js` et `assets` du zip, puis **Commit changes**. Le bouton « Comment publier ? » de l'éditeur rappelle ces étapes.
+- Pour publier : bouton **Publier sur le site** (envoi direct sur GitHub, sans zip : il demande une seule fois un jeton GitHub, expliqué dans la fenêtre). Sinon, bouton **Exporter les modifications (.zip)**. Ensuite, sur GitHub : **Add file → Upload files**, glisser les dossiers `js` et `assets` du zip, puis **Commit changes**. Le bouton « Comment publier ? » de l'éditeur rappelle ces étapes.
 - **Importer une playlist YouTube** : il suffit de coller le lien de la playlist YouTube Music. Les liens des 40 titres sont alors remplis dans l'ordre, avec les miniatures pour vérifier.
 
 On peut aussi modifier `js/data.js` directement sur GitHub (icône crayon). Le fichier est commenté.

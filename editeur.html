@@ -17,7 +17,8 @@
       <button class="btn ghost" id="b-reset" title="Oublier les modifications et repartir de la version publiée">Repartir de la version publiée</button>
       <button class="btn ghost" id="b-preview">Aperçu ↗</button>
       <button class="btn ghost" id="b-save-folder" hidden title="Écrire directement dans le dossier du site (copie locale)">Enregistrer dans le dossier…</button>
-      <button class="btn gold" id="b-export">Exporter les modifications (.zip)</button>
+      <button class="btn gold" id="b-publish" title="Envoyer les modifications directement sur GitHub : le site se met à jour tout seul">Publier sur le site</button>
+      <button class="btn ghost" id="b-export">Exporter les modifications (.zip)</button>
     </div>
   </header>
 
@@ -31,12 +32,33 @@
     <main id="panel"></main>
   </div>
 
+  <dialog id="gh">
+    <form method="dialog" id="gh-form">
+      <h2>Publier directement sur le site</h2>
+      <p class="muted">Les modifications (textes, images, musique) sont envoyées sur GitHub en une seule fois, sans passer par le zip. Le site se met à jour en 1 à 2 minutes.</p>
+      <label class="fld">Dépôt GitHub<input id="gh-repo" placeholder="vlouis9/RV40" autocomplete="off"></label>
+      <label class="fld">Branche<input id="gh-branch" value="main" autocomplete="off"></label>
+      <label class="fld">Jeton d'accès GitHub<input id="gh-token" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+      <label class="chk"><input type="checkbox" id="gh-remember" checked> Retenir le jeton dans ce navigateur</label>
+      <details><summary>Où trouver le jeton ?</summary>
+        <ol>
+          <li>Sur GitHub : <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+          <li><b>Repository access</b> : « Only select repositories » puis le dépôt du site.</li>
+          <li><b>Permissions → Contents : Read and write</b>.</li>
+          <li>Copiez le jeton ici. Il reste dans ce navigateur et n'est envoyé qu'à GitHub. Ne le partagez pas : il permet de modifier le site.</li>
+        </ol>
+      </details>
+      <p id="gh-msg" class="muted"></p>
+      <div class="dlg-actions"><button class="btn ghost" value="cancel">Annuler</button><button class="btn gold" id="gh-go" value="default">Publier</button></div>
+    </form>
+  </dialog>
+
   <dialog id="help">
     <form method="dialog">
       <h2>Publier les modifications</h2>
       <ol>
         <li>Faites vos modifications ici. Elles sont <b>enregistrées automatiquement dans ce navigateur</b> (brouillon). Le bouton <b>Aperçu</b> montre le site avec le brouillon.</li>
-        <li>Cliquez sur <b>Exporter les modifications (.zip)</b> puis dézippez le fichier : il contient un dossier <code>js</code> (le fichier <code>data.js</code>) et, s'il y a lieu, les dossiers <code>assets</code> (nouvelles images) et <code>music</code> (fichiers audio).</li>
+        <li><b>Le plus simple</b> : cliquez sur <b>Publier sur le site</b> (il faut un jeton GitHub, expliqué dans la fenêtre). Sans jeton, passez par le zip : cliquez sur <b>Exporter les modifications (.zip)</b> puis dézippez le fichier : il contient un dossier <code>js</code> (le fichier <code>data.js</code>) et, s'il y a lieu, les dossiers <code>assets</code> (nouvelles images) et <code>music</code> (fichiers audio).</li>
         <li>Sur GitHub, ouvrez le dépôt du site, cliquez sur <b>Add file → Upload files</b>, puis <b>glissez les dossiers</b> dézippés (<code>js</code>, <code>assets</code>, <code>music</code>) dans la page.</li>
         <li>Cliquez sur <b>Commit changes</b>. Le site se met à jour tout seul en 1 à 2 minutes.</li>
       </ol>

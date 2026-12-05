@@ -399,6 +399,71 @@
     toast(`Export prêt : data.js${files.length ? ` + ${files.length} image(s)` : ''}. Voir « Comment publier ? »`, 5000);
   });
 
+  /* ---------------- publication directe sur GitHub ---------------- */
+  const GH = { get: (k) => localStorage.getItem('rv40gh.' + k) || '', set: (k, v) => localStorage.setItem('rv40gh.' + k, v), del: (k) => localStorage.removeItem('rv40gh.' + k) };
+  function guessRepo() {
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+    const seg = location.pathname.split('/')[1];
+    return m && seg ? `${m[1]}/${seg}` : 'vlouis9/RV40';
+  }
+  const utf8b64 = (str) => { const b = new TextEncoder().encode(str); let bin = ''; b.forEach((c) => { bin += String.fromCharCode(c); }); return btoa(bin); };
+  async function ghApi(token, repo, path, method = 'GET', body) {
+    const r = await fetch(`https://api.github.com/repos/${repo}/${path}`, {
+      method,
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      const hint = r.status === 401 ? 'Jeton refusé (expiré ou incorrect).' : r.status === 403 || r.status === 404 ? 'Accès refusé : vérifiez le nom du dépôt et que le jeton a la permission « Contents : Read and write ».' : r.status === 422 ? 'Le site a été modifié entre-temps : réessayez.' : '';
+      throw new Error(`${hint || 'Erreur GitHub'} (${r.status}${j.message ? ' · ' + j.message : ''})`);
+    }
+    return r.json();
+  }
+  async function publishToGitHub(token, repo, branch, onStep) {
+    const { js, files, out } = buildExport();
+    onStep('Lecture du site…');
+    const ref = await ghApi(token, repo, `git/ref/heads/${branch}`);
+    const head = await ghApi(token, repo, `git/commits/${ref.object.sha}`);
+    const entries = [];
+    const all = [...files.map((f) => ({ path: f.path, data: f.data })), { path: 'js/data.js', text: js }];
+    let i = 0;
+    for (const f of all) {
+      onStep(`Envoi des fichiers (${++i}/${all.length})…`);
+      const content = f.text != null ? utf8b64(f.text) : b64(f.data);
+      const blob = await ghApi(token, repo, 'git/blobs', 'POST', { content, encoding: 'base64' });
+      entries.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    onStep('Enregistrement…');
+    const tree = await ghApi(token, repo, 'git/trees', 'POST', { base_tree: head.tree.sha, tree: entries });
+    const commit = await ghApi(token, repo, 'git/commits', 'POST', { message: 'Mise à jour depuis l’éditeur', tree: tree.sha, parents: [ref.object.sha] });
+    await ghApi(token, repo, `git/refs/heads/${branch}`, 'PATCH', { sha: commit.sha });
+    return out;
+  }
+  $('#b-publish').addEventListener('click', () => {
+    $('#gh-repo').value = GH.get('repo') || guessRepo();
+    $('#gh-branch').value = GH.get('branch') || 'main';
+    $('#gh-token').value = GH.get('token');
+    $('#gh-msg').textContent = '';
+    $('#gh').showModal();
+  });
+  $('#gh-form').addEventListener('submit', (e) => {
+    if (e.submitter && e.submitter.value === 'cancel') return;
+    e.preventDefault();
+    const repo = $('#gh-repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+    const branch = $('#gh-branch').value.trim() || 'main', token = $('#gh-token').value.trim();
+    const msg = $('#gh-msg'), go = $('#gh-go');
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) { msg.textContent = 'Renseignez le dépôt (propriétaire/nom) et le jeton.'; return; }
+    go.disabled = true;
+    publishToGitHub(token, repo, branch, (t) => { msg.textContent = t; }).then((out) => {
+      GH.set('repo', repo); GH.set('branch', branch);
+      if ($('#gh-remember').checked) GH.set('token', token); else GH.del('token');
+      doc.config = out.config; doc.tracks = out.tracks; touch(); renderList(); render();
+      $('#gh').close();
+      toast('Publié ✓ Le site se met à jour dans 1 à 2 minutes (rechargez ensuite en forçant : Ctrl+Maj+R).', 8000);
+    }).catch((err) => { msg.textContent = '⚠ ' + (err.message || err); }).finally(() => { go.disabled = false; });
+  });
+
   // Écriture directe dans le dossier du site (Chrome / Edge)
   if ('showDirectoryPicker' in window) $('#b-save-folder').hidden = false;
   $('#b-save-folder').addEventListener('click', async () => {

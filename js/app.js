@@ -737,10 +737,15 @@
   const dl = $('[data-action="download"]', el.menu);
   const dlc = $('#dl-corner');
   if (location.protocol.startsWith('http')) {
-    fetch('rv40-hors-ligne.zip', { method: 'HEAD' }).then((r) => { if (r.ok) { dl.hidden = false; dlc.hidden = false; } }).catch(() => {});
+    // par défaut : l'archive du dépôt GitHub (toujours disponible) ; si le site publie son propre zip, on l'utilise
+    const gm = location.hostname.match(/^([^.]+)\.github\.io$/), seg = location.pathname.split('/')[1];
+    const archive = gm && seg ? `https://github.com/${gm[1]}/${seg}/archive/refs/heads/main.zip` : '';
+    const useZip = (href) => { dl.hidden = false; dlc.hidden = false; dlc.href = href; dl.dataset.href = href; };
+    if (archive) useZip(archive);
+    fetch('rv40-hors-ligne.zip', { method: 'HEAD' }).then((r) => { if (r.ok) useZip('rv40-hors-ligne.zip'); }).catch(() => {});
   }
   dlc.addEventListener('click', () => toast('Téléchargement lancé. Dézippe le dossier puis ouvre « Lancer RV40 ».', 7000));
-  dl.addEventListener('click', () => { const a = document.createElement('a'); a.href = 'rv40-hors-ligne.zip'; a.download = 'RV40.zip'; a.click(); toast('Téléchargement lancé. Dézippe le dossier puis ouvre « Lancer RV40 ».', 7000); });
+  dl.addEventListener('click', () => { const a = document.createElement('a'); a.href = dl.dataset.href || 'rv40-hors-ligne.zip'; a.download = 'RV40.zip'; a.click(); toast('Téléchargement lancé. Dézippe le dossier puis ouvre « Lancer RV40 ».', 7000); });
 
   function toggleFullscreen() {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
