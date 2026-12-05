@@ -98,6 +98,19 @@ window.RV40_DATA = {
       "photos": []
     },
     {
+      "title": "La tribu de Dana",
+      "artist": "Manau",
+      "album": "Panique celtique",
+      "year": 1998,
+      "memoryYear": 1998,
+      "place": "Lampertheim",
+      "headline": "Les deux frères",
+      "text": "Dans leur chambre à Lampertheim, les deux frères hochent la tête au rythme de leur première musique rap : l'un est un pré-ado un peu cool, l'autre imite le premier - devinez qui est qui ? En tout cas, les deux connaissent les paroles PAR-COEUR (et leurs soeurs un peu aussi du coup).",
+      "youtube": "https://music.youtube.com/watch?v=80hMEKlLVgQ",
+      "cover": "assets/covers/06.jpg",
+      "photos": []
+    },
+    {
       "title": "Petit frère",
       "artist": "IAM",
       "album": "L'école du micro d'argent",
@@ -121,19 +134,6 @@ window.RV40_DATA = {
       "text": "A contre-pied du rap des années 90, Romain s'initie également à la musique électronique : Benji la Malice, Manu le Malin et autres artistes aux noms douteux tournent dans le lecteur cassette de la grande chambre double de Lampertheim. C'est surtout Daft Punk qui traversera les âges, depuis ce fameux spectacle improvisé aux parents sur Around the World.",
       "youtube": "https://music.youtube.com/watch?v=dwDns8x3Jb4",
       "cover": "assets/covers/05.jpg",
-      "photos": []
-    },
-    {
-      "title": "La tribu de Dana",
-      "artist": "Manau",
-      "album": "Panique celtique",
-      "year": 1998,
-      "memoryYear": 1998,
-      "place": "Lampertheim",
-      "headline": "Les deux frères",
-      "text": "Dans leur chambre à Lampertheim, les deux frères hochent la tête au rythme de leur première musique rap : l'un est un pré-ado un peu cool, l'autre imite le premier - devinez qui est qui ? En tout cas, les deux connaissent les paroles PAR-COEUR (et leurs soeurs un peu aussi du coup).",
-      "youtube": "https://music.youtube.com/watch?v=80hMEKlLVgQ",
-      "cover": "assets/covers/06.jpg",
       "photos": []
     },
     {
@@ -209,7 +209,7 @@ window.RV40_DATA = {
       "memoryYear": 2001,
       "place": "Barcelone",
       "headline": "Napster & compilations",
-      "text": "A la croisée d'une passion pour l'informatique grandissante et de la musique, Romain se fait une discographie de compilations éclectique grâce à Napster, ou Emule.",
+      "text": "A la croisée d'une passion pour l'informatique grandissante et de la musique, Romain se fait une discographie de compilations éclectiques grâce à Napster, ou Emule.",
       "youtube": "https://music.youtube.com/watch?v=WKdAt8uwSg0",
       "cover": "assets/covers/12.jpg",
       "photos": []
@@ -236,7 +236,7 @@ window.RV40_DATA = {
       "place": "Barcelone",
       "headline": "Le premier concert",
       "text": "En septembre 2002, Peter Gabriel donne un concert à Barcelone, et Romain fête ses 16 ans. Papa saute sur l'occasion pour l'emmener à son premier concert avec un copain. Un souvenir mémorable, surtout le démarrage du concert par \"Darkness\" qui secoue le public.",
-      "youtube": "https://music.youtube.com/watch?v=ZDNr0NPFQWw",
+      "youtube": "https://music.youtube.com/watch?v=r1JPO91IpV4",
       "cover": "assets/covers/14.jpg",
       "photos": []
     },
@@ -388,7 +388,7 @@ window.RV40_DATA = {
       "artist": "David Guetta feat. Kid Cudi",
       "album": "One More Love",
       "year": 2010,
-      "memoryYear": 2010,
+      "memoryYear": 2009,
       "place": "Bruxelles",
       "headline": "Le nouvel an à Bruxelles",
       "text": "De retour de Chine pour la fin d'année 2009, Romain retrouve le reste de la famille à Bruxelles et la fête peut commencer. Au menu, un nouvel an dansant dans le salon rythmé par les douces mélodies de David Guetta. Those will be amongst the best memories.",
@@ -488,19 +488,6 @@ window.RV40_DATA = {
       "photos": []
     },
     {
-      "title": "Highest Building",
-      "artist": "Flume",
-      "album": "Palaces",
-      "year": 2022,
-      "memoryYear": 2022,
-      "place": "Toulouse - Singapour",
-      "headline": "Le rêve au clavier ",
-      "text": "Depuis la Chine ou Singapour, les récits rapportés de Romain font état de son goût pour le code et son rêve de monter sa propre boite IT. Depuis la France ou la Suisse, on s'imagine un Romain poursuivre son rêve au clavier de son ordinateur sur des sons enjaillés comme ceux de Flume, un incontournable des playlists pour se motiver.",
-      "youtube": "https://music.youtube.com/watch?v=drwD1qFZDrU&si=OnlTZiwk8dEWssq7&drli=1",
-      "cover": "https://i.ytimg.com/vi/drwD1qFZDrU/hqdefault.jpg",
-      "photos": []
-    },
-    {
       "title": "Marea (We've Lost Dancing)",
       "artist": "Fred again.. & The Blessed Madonna",
       "album": "Actual Life",
@@ -511,6 +498,19 @@ window.RV40_DATA = {
       "text": "En 2021 c'est la crise, le monde est à l'arrêt suite à la pandémie du COVID-19, quelle période ! Romain est privé de vacances en France cette année. Malgré tout, on reste connecté virtuellement et on continue d'échanger, de se partager de la musique et de danser à distance dans cette ambiance étrange ! \"We haven't lost dancing !\"",
       "youtube": "https://music.youtube.com/watch?v=l4UkYBr1NnA",
       "cover": "assets/covers/35.jpg",
+      "photos": []
+    },
+    {
+      "title": "Highest Building",
+      "artist": "Flume",
+      "album": "Palaces",
+      "year": 2022,
+      "memoryYear": 2022,
+      "place": "Toulouse - Singapour",
+      "headline": "Le rêve au clavier ",
+      "text": "Depuis la Chine ou Singapour, les récits rapportés de Romain font état de son goût pour le code et son rêve de monter sa propre boite IT. Depuis la France ou la Suisse, on s'imagine un Romain poursuivre son rêve au clavier de son ordinateur sur des sons enjaillés comme ceux de Flume, un incontournable des playlists pour se motiver.",
+      "youtube": "https://music.youtube.com/watch?v=drwD1qFZDrU&si=OnlTZiwk8dEWssq7&drli=1",
+      "cover": "https://i.ytimg.com/vi/drwD1qFZDrU/hqdefault.jpg",
       "photos": []
     },
     {
@@ -573,7 +573,7 @@ window.RV40_DATA = {
       "memoryYear": 2026,
       "place": "Singapour",
       "headline": "New Generation",
-      "text": "Parce qu’on ne pouvait pas conclure cette compilation sans suivre la trend du moment, cette musique a été conçue par un petit artiste local pour célébrer 40 ans de souvenirs et de styles musicaux. Joyeux anniversaire Romain !",
+      "text": "Parce qu’on ne pouvait pas concluure cette compilation sans suivre la trend du moment, cette musique a été conçue par un petit artiste local pour célébrer 40 ans de souvenirs et de styles musicaux. Joyeux anniversaire Romain !",
       "youtube": "",
       "cover": "assets/covers/40-la-chanson-de-tes-40-ans-aiway0.jpg",
       "photos": [],
