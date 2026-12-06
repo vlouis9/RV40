@@ -68,6 +68,10 @@
     .mem .art { font-size: 14pt; color: #5d5040; margin: 0; }
     .mem h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 21pt; margin: 14mm 0 5mm; }
     .mem .txt { font-size: 15pt; line-height: 1.7; margin: 0; white-space: pre-line; }
+    html.small .mem .txt { font-size: 17.5pt; }
+    html.small .mem .art { font-size: 15pt; }
+    html.small .side li { font-size: 13.5pt; }
+    html.small .side li i { font-size: 11pt; }
     .folio { margin-top: auto; padding-top: 6mm; display: flex; justify-content: space-between; font-size: 8pt; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
     .side .folio, .intro .folio { color: rgba(246,239,226,.5); }
 
@@ -89,6 +93,7 @@
     <span>Le livret · 48 pages carrées</span>
     <label>Format
       <select id="fmt">
+        <option value="170">Carré 170 × 170 mm</option>
         <option value="210">Carré 210 × 210 mm (brochure agrafée)</option>
         <option value="300">Carré 300 × 300 mm (livre photo 30 × 30)</option>
         <option value="315">Pochette 33 tours 315 × 315 mm</option>
@@ -156,6 +161,7 @@
     const applyFmt = () => {
       const S = +fmt.value || 210;
       document.documentElement.style.setProperty('--k', S / 315);
+      document.documentElement.classList.toggle('small', S < 250);
       let st = document.getElementById('pgsize');
       if (!st) { st = document.createElement('style'); st.id = 'pgsize'; document.head.appendChild(st); }
       st.textContent = `@page { size: ${S}mm ${S}mm; margin: 0; }`;
